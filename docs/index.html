@@ -260,7 +260,7 @@ footer{font-size:12px;color:var(--muted)}
       <div class="scroll"><table id="srcTable"></table></div>
     </section>
     <section class="panel" aria-label="Ajohistoria">
-      <header><h2>Ajohistoria</h2><span class="eyebrow">keräys 14 vuorokauden välein</span></header>
+      <header><h2>Ajohistoria</h2><span class="eyebrow">keräys kerran viikossa maanantaisin</span></header>
       <div class="scroll"><table id="runTable"></table></div>
     </section>
   </div>
@@ -339,7 +339,7 @@ const nroButtons=s=>nros(s).map(n=>byNro.has(n)?el("button",{class:"nro",type:"b
 
 /* ---- tila ja yleiskuva ---- */
 function setStatus(kind,text){$("dot").className="dot"+(kind?" "+kind:"");$("statusText").textContent=text}
-const runLate=()=>{const last=RUNS[0];return !!last&&Date.now()-Date.parse(last.run)>15*864e5};
+const runLate=()=>{const last=RUNS[0];return !!last&&Date.now()-Date.parse(last.run)>8*864e5};
 function renderStatus(){
   if(!loadedOnce)return;
   const stamps=[regGen,runsGen,RUNS[0]&&RUNS[0].run].map(isoDate).filter(Boolean).sort((a,b)=>b-a);
@@ -354,14 +354,14 @@ function renderSummary(){
   if(last){
     $("pictureLabel").textContent=runLate()?"Tilanne · keräys myöhässä":"Tilanne";
     $("pictureTitle").textContent=`Viimeisin keräys ${fmt(isoDate(last.run))}`;
-    $("pictureText").textContent=`${REG.length} säädöstä ja hanketta seurannassa. Keräin tarkistaa Finlexin, EUR-Lexin, Hankeikkunan ja Traficomin 14 vuorokauden välein. Viimeisin ajo (${last.kind}) päättyi tilaan ${last.status}: ${last.findings||0} uutta havaintoa.`+(regGen?` Rekisteri päivitetty ${fmtIso(regGen)}.`:"");
+    $("pictureText").textContent=`${REG.length} säädöstä ja hanketta seurannassa. Keräin tarkistaa Finlexin, EUR-Lexin, Hankeikkunan ja Traficomin kerran viikossa maanantaisin. Viimeisin ajo (${last.kind}) päättyi tilaan ${last.status}: ${last.findings||0} uutta havaintoa.`+(regGen?` Rekisteri päivitetty ${fmtIso(regGen)}.`:"");
   }else{
     $("pictureLabel").textContent="Tilanne";
     $("pictureTitle").textContent=REG.length?`${REG.length} säädöstä seurannassa`:"Ei dataa";
     $("pictureText").textContent="Keräimen ajotietoja ei vielä ole."+(regGen?` Rekisteri päivitetty ${fmtIso(regGen)}.`:"");
   }
   $("pictureText").className="";
-  const lt=$("pictureLate");lt.hidden=!runLate();lt.textContent=runLate()?"Keräys on myöhässä: edellisestä ajosta on yli 15 vuorokautta.":"";
+  const lt=$("pictureLate");lt.hidden=!runLate();lt.textContent=runLate()?"Keräys on myöhässä: edellisestä ajosta on yli 8 vuorokautta.":"";
   const d90=Date.now()-90*864e5,cnt=f=>REG.filter(f).length;
   const cards=[
     [REG.length,"Säädöstä ja hanketta seurannassa"],

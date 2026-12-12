@@ -2,8 +2,8 @@
 
 Rautatieliikenteen sääntelyrekisteri ja sen muutokset. Raspberry Pi hakee lainsäädännön muutokset
 avoimista rajapinnoista (Finlex, EUR-Lex/CELLAR, Hankeikkuna, Traficom) ja julkaisee ne tähän repoon.
-Rekisteri ja muutosloki päivitetään tekoälyavusteisesti Claude Code -skillillä `/saantelypaivitys`,
-ja ihminen hyväksyy jokaisen muutoksen. Git-historia on muutoshistoria.
+Rekisteri ja muutosloki päivitetään automaattisesti Raspberry Pi:llä Claude Code -ajolla (`claude -p`)
+maanantaisin keräimen jälkeen. Git-historia on muutoshistoria.
 
 Sivu: GitHub Pages (kansio `docs/`).
 
