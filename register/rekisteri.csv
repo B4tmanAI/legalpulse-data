@@ -1,140 +1,140 @@
-Nro,Säädös,Diaarinumero / säädöksen numero,Tyyppi,Voimassaolo,Linkki
-1,"CCS YTE (ohjaus-, hallinta- ja merkinanto)",(EU) 2023/1695,EU-asetus,Voimassa,EUR-Lex 32023R1695 (konsolidoitu 5.5.2026)
-2,CER-direktiivi kriittisten toimijoiden häiriönsietokyvystä,(EU) 2022/2557,EU-direktiivi,Voimassa,EUR-Lex 32022L2557 (konsolidoitu 27.12.2022)
-3,Delegoitu asetus keskeisten palvelujen luettelosta (CER),(EU) 2023/2450,EU-asetus,Voimassa,EUR-Lex 32023R2450
-4,NIS2-direktiivi,(EU) 2022/2555,EU-direktiivi,Voimassa,EUR-Lex 32022L2555 (konsolidoitu 27.12.2022)
-5,OPE YTE (käyttötoiminta ja liikenteen hallinta),(EU) 2019/773,EU-asetus,Voimassa,EUR-Lex 32019R0773 (konsolidoitu 31.3.2025)
-6,Turvallisuusdirektiivi,(EU) 2016/798,EU-direktiivi,Voimassa,EUR-Lex 32016L0798 (konsolidoitu 23.10.2020)
-7,YTM riskien arvioinnista,(EU) N:o 402/2013,EU-asetus,Voimassa,EUR-Lex 32013R0402 (konsolidoitu 3.8.2015)
-8,YTM turvallisuusjohtamisjärjestelmistä,(EU) 2018/762,EU-asetus,Voimassa,EUR-Lex 32018R0762 (konsolidoitu 16.6.2020)
-9,Yhteentoimivuusdirektiivi,(EU) 2016/797,EU-direktiivi,Voimassa,EUR-Lex 32016L0797 (konsolidoitu 2.8.2026)
-10,VNA rautatieliikenteen aikataulukaudesta ja ratakapasiteetin jakamisesta,1308/2018,Kansallinen asetus,Voimassa,Finlex
-11,Valtioneuvoston asetus rautatiejärjestelmän yhteentoimivuudesta,284/2019,Kansallinen asetus,Voimassa,Finlex
-12,Kyberturvallisuuslaki,124/2025,Kansallinen laki,Voimassa,Finlex
-13,Laki yhteiskunnan kriittisen infrastruktuurin suojaamisesta ja häiriönsietokyvyn parantamisesta,310/2025,Kansallinen laki,Voimassa,Finlex
-14,Raideliikennelaki,1302/2018,Kansallinen laki,Voimassa,Finlex
-15,Traficomin lausuntopyynnöt,,Lausuntopyyntö,Säädöshanke,Lausuntopalvelu
-16,Käyttötoiminta ja liikenteenhallinta rautatiejärjestelmässä,TRAFICOM/364417/03.04.02.00/2023,Määräys,Voimassa,Traficom (PDF)
-17,Pre-FRMCS-dataradiotoiminta,TRAFICOM/328892/03.04.02.00/2026,Määräys,Voimassa,Finlex
-18,Raideliikenteen häiriöiden ilmoittaminen,TRAFICOM/72302/03.04.02.00/2024,Määräys,Voimassa,Finlex
-19,"Rautateiden ohjaus-, hallinta- ja merkinanto-osajärjestelmä",TRAFICOM/251470/03.04.02.00/2019,Määräys,Voimassa,Finlex
-20,Rautatiejärjestelmän turvallisuus,TRAFICOM/138582/03.04.02.00/2019,Määräys,Voimassa,Finlex
-21,Valmiussuunnittelun järjestäminen liikennejärjestelmässä,TRAFICOM/240833/03.04.04.00/2025,Määräys,Voimassa,Finlex
-22,"Määräyshankepäätös: ohjaus-, hallinta- ja merkinanto-osajärjestelmä",TRAFICOM/132914/03.04.02.00/2023,Määräyshankepäätös,Säädöshanke,Finlex
-23,Ohje valmiussuunnitelman laatimiseksi raideliikenteessä,TRAFICOM/850627/03.04.02.01/2025,Ohje,Voimassa,Traficom (PDF)
-24,Suositus kyberturvallisuuden edistämisestä raideliikenteessä,TRAFICOM/517957/03.04.02.01/2022,Suositus,Voimassa,Traficom (PDF)
-25,Asetus EY-tarkastusmenettelyistä ja EY-vakuutusten malleista,(EU) 2019/250,EU-asetus,Voimassa,EUR-Lex 32019R0250 (konsolidoitu 16.6.2020)
-26,Asetus YTE:jen soveltamatta jättämisen menettelyistä,(EU) 2020/424,EU-asetus,Voimassa,EUR-Lex 32020R0424
-27,Asetus onnettomuus- ja vaaratilanneraporttien rakenteesta,(EU) 2020/572,EU-asetus,Voimassa,EUR-Lex 32020R0572 (konsolidoitu 27.4.2020)
-28,Asetus turvallisuustodistusten myöntämisen käytännön järjestelyistä,(EU) 2018/763,EU-asetus,Voimassa,EUR-Lex 32018R0763 (konsolidoitu 16.6.2020)
-29,ERA-asetus,(EU) 2016/796,EU-asetus,Voimassa,EUR-Lex 32016R0796
-30,INF YTE (infrastruktuuri),(EU) N:o 1299/2014,EU-asetus,Voimassa,EUR-Lex 32014R1299 (konsolidoitu 28.9.2023)
-31,Päätös YTE:jen erityisistä tavoitteista,(EU) 2017/1474,EU-päätös,Voimassa,EUR-Lex 32017D1474 (konsolidoitu 15.8.2017)
-32,Päätös rautatiejärjestelmän yhteisistä turvallisuustavoitteista,2012/226/EU,EU-päätös,Voimassa,EUR-Lex 32012D0226 (konsolidoitu 13.12.2013)
-33,Päätös rautatiejärjestelmän yhdenmukaistetuista standardeista,(EU) 2023/2584,EU-päätös,Voimassa,EUR-Lex 32023D2584 (konsolidoitu 6.9.2026)
-34,Päätös tarkastusmenettelyiden moduuleista,2010/713/EU,EU-päätös,Voimassa,EUR-Lex 32010D0713
-35,RINF-asetus (infrastruktuurirekisteri),(EU) 2019/777,EU-asetus,Voimassa,EUR-Lex 32019R0777 (konsolidoitu 28.9.2023)
-36,SERA-direktiivi (rautatiemarkkinat),2012/34/EU,EU-direktiivi,Voimassa,EUR-Lex 32012L0034 (konsolidoitu 1.1.2019)
-37,Suositus turvallisuuslupien myöntämisestä,(EU) 2019/780,EU-suositus,Voimassa,EUR-Lex 32019H0780
-38,TAF YTE (tavaraliikenteen telemaattiset sovellukset),(EU) N:o 1305/2014,EU-asetus,Kumottu,EUR-Lex 32014R1305 (KUMOTTU)
-39,TAP YTE (henkilöliikenteen telemaattiset sovellukset),(EU) N:o 454/2011,EU-asetus,Kumottu,EUR-Lex 32011R0454 (KUMOTTU)
-40,YTM omavalvonnasta,(EU) N:o 1078/2012,EU-asetus,Voimassa,EUR-Lex 32012R1078
-41,YTM turvallisuusjohtamisjärjestelmien valvonnasta,(EU) 2018/761,EU-asetus,Voimassa,EUR-Lex 32018R0761 (konsolidoitu 16.6.2020)
-42,YTM turvallisuustavoitteiden saavuttamisen arvioinnista,2009/460/EY,EU-päätös,Voimassa,EUR-Lex 32009D0460 (konsolidoitu 13.6.2009)
-43,VNA rautatieliikenteen harjoittajille tarjottavista palveluista,1489/2015,Kansallinen asetus,Voimassa,Finlex
-44,Laki liikenteen palveluista,320/2017,Kansallinen laki,Voimassa,Finlex
-45,Raideliikennevastuulaki,113/1999,Kansallinen laki,Voimassa,Finlex
-46,Ratalaki,110/2007,Kansallinen laki,Voimassa,Finlex
-47,Turvallisuustutkintalaki,525/2011,Kansallinen laki,Voimassa,Finlex
-48,Esteettömyys rautatiejärjestelmässä,TRAFI/8596/03.04.02.00/2014,Määräys,Voimassa,Finlex
-49,Määräys rautateiden liikkuva kalusto,TRAFICOM/224601/03.04.02.00/2021,Määräys,Voimassa,Finlex
-50,Määräys rautatiejärjestelmän infrastruktuuriosajärjestelmästä,TRAFICOM/490734/03.04.02.00/2023,Määräys,Voimassa,Finlex
-51,Vaatimustenmukaisuuden ja käyttöönsoveltuvuuden arviointimenettelyjen ja EY-tarkastusmenettelyn moduulit,TRAFI/3051/03.04.02.00/2011,Määräys,Voimassa,Finlex
-52,Ohje turvallisuuskertomuksesta rautatieliikenteen harjoittajille ja rataverkon haltijoille,TRAFICOM/124600/03.04.02.01/2025,Ohje,Voimassa,Traficom (PDF)
-53,Yhtenäisen turvallisuustodistuksen hakuopas,TRAFICOM/578701/03.04.02.01/2023,Ohje,Voimassa,Traficom (PDF)
-54,Asetus rautatiemarkkinoiden tukitoimista (covid-19),(EU) 2020/1429,EU-asetus,Voimassa,EUR-Lex 32020R1429 (konsolidoitu 1.7.2022)
-55,Asetus rautatieliikenteen matkustajien oikeuksista,(EU) 2021/782,EU-asetus,Voimassa,EUR-Lex 32021R0782 (konsolidoitu 17.5.2021)
-56,Asetus ERA:n valituslautakunnasta,(EU) 2018/867,EU-asetus,Voimassa,EUR-Lex 32018R0867
-57,Asetus lupakirjojen ja lisätodistusten asiakirjamalleista,(EU) N:o 36/2010,EU-asetus,Voimassa,EUR-Lex 32010R0036 (konsolidoitu 1.7.2013)
-58,Asetus markkinoillesaattamislupien ja tyyppihyväksyntöjen käytännön järjestelyistä,(EU) 2018/545,EU-asetus,Voimassa,EUR-Lex 32018R0545 (konsolidoitu 16.6.2020)
-59,Delegoitu asetus eFTI-tietojoukoista,(EU) 2024/2024,EU-asetus,Voimassa,EUR-Lex 32024R2024
-60,Direktiivi vaarallisten aineiden sisämaankuljetuksista,2008/68/EY,EU-direktiivi,Voimassa,EUR-Lex 32008L0068 (konsolidoitu 12.5.2026)
-61,Direktiivi kuljetettavista painelaitteista,2010/35/EU,EU-direktiivi,Voimassa,EUR-Lex 32010L0035 (konsolidoitu 30.5.2026)
-62,ECM-asetus (kalustoyksiköiden kunnossapito),(EU) 2019/779,EU-asetus,Voimassa,EUR-Lex 32019R0779 (konsolidoitu 16.6.2020)
-63,ENE YTE (energia),(EU) N:o 1301/2014,EU-asetus,Voimassa,EUR-Lex 32014R1301 (konsolidoitu 28.9.2023)
-64,ERA:n maksuasetus,(EU) 2018/764,EU-asetus,Voimassa,EUR-Lex 32018R0764 (konsolidoitu 1.10.2024)
-65,EVR-päätös (kalustorekisteri),(EU) 2018/1614,EU-päätös,Voimassa,EUR-Lex 32018D1614 (konsolidoitu 26.10.2018)
-66,LOC & PAS YTE (veturit ja matkustajavaunut),(EU) N:o 1302/2014,EU-asetus,Voimassa,EUR-Lex 32014R1302 (konsolidoitu 27.4.2025)
-67,Matkustajanoikeusasetus (vanha),(EY) N:o 1371/2007,EU-asetus,Kumottu,EUR-Lex 32007R1371 (KUMOTTU)
-68,Melu YTE,(EU) N:o 1304/2014,EU-asetus,Voimassa,EUR-Lex 32014R1304 (konsolidoitu 28.9.2023)
-69,PRM YTE (esteettömyys),(EU) N:o 1300/2014,EU-asetus,Voimassa,EUR-Lex 32014R1300 (konsolidoitu 28.9.2023)
-70,Painelaiteasetus,2010/35/EU,EU-direktiivi,Voimassa,EUR-Lex 32010L0035 (konsolidoitu 30.5.2026)
-71,Päätös ERATV:stä (kalustotyyppirekisteri),2011/665/EU,EU-päätös,Voimassa,EUR-Lex 32011D0665 (konsolidoitu 27.4.2025)
-72,Päätös kalustoa koskevien kansallisten sääntöjen vertailuasiakirjasta,2011/155/EU,EU-päätös,Voimassa,EUR-Lex 32011D0155
-73,Päätös lupakirja- ja lisätodistusrekistereistä,2010/17/EY,EU-päätös,Voimassa,EUR-Lex 32010D0017 (konsolidoitu 13.1.2010)
-74,Päätös lupakirjatiedonvaihdon pilottihankkeesta (IMI),2014/89/EU,EU-päätös,Voimassa,EUR-Lex 32014D0089
-75,Päätös oppilaitoksien ja näytön vastaanottajien hyväksynnästä,2011/765/EU,EU-päätös,Voimassa,EUR-Lex 32011D0765
-76,SRT YTE (tunnelit),(EU) N:o 1303/2014,EU-asetus,Voimassa,EUR-Lex 32014R1303 (konsolidoitu 29.1.2024)
-77,TEN-T-asetus (vanha),(EU) N:o 1315/2013,EU-asetus,Kumottu,EUR-Lex 32013R1315 (KUMOTTU)
-78,Toimilupa-asetus,(EU) 2015/171,EU-asetus,Voimassa,EUR-Lex 32015R0171 (konsolidoitu 5.2.2015)
-79,Täytäntöönpanoasetus sähköisistä kuljetustiedoista,(EU) 2024/1942,EU-asetus,Voimassa,EUR-Lex 32024R1942 (konsolidoitu 20.12.2024)
-80,Veturinkuljettajadirektiivi,2007/59/EY,EU-direktiivi,Voimassa,EUR-Lex 32007L0059 (konsolidoitu 8.7.2019)
-81,WAG YTE (tavaravaunut),(EU) N:o 321/2013,EU-asetus,Voimassa,EUR-Lex 32013R0321 (konsolidoitu 4.11.2025)
-82,eFTI-asetus,(EU) 2020/1056,EU-asetus,Voimassa,EUR-Lex 32020R1056 (konsolidoitu 9.1.2025)
-83,COTIF liite C (RID 2025),,Kansainvälinen sopimus,Voimassa,OTIF
-84,COTIF liite F (APTU) 2017,,Kansainvälinen sopimus,Voimassa,Finlex
-85,COTIF liite F (APTU) ja liite G (ATMF) 2015,,Kansainvälinen sopimus,Voimassa,Finlex
-86,COTIF liite F (APTU) ja liite G (ATMF) tavaravaunut,,Kansainvälinen sopimus,Voimassa,Finlex
-87,COTIF liite F (APTU) ja määräykset (UTP GEN-G),,Kansainvälinen sopimus,Voimassa,Finlex
-88,COTIF liite G (ATMF) ja (UTP Noise),,Kansainvälinen sopimus,Voimassa,Finlex
-89,Kansainvälisiä rautatiekuljetuksia koskeva yleissopimus (COTIF),,Kansainvälinen sopimus,Voimassa,Finlex
-90,Laki Suomen ja Venäjän välisen rautatieliikennesopimuksen määräysten voimaansaattamisesta,,Kansainvälinen sopimus,Voimassa,Finlex
-91,Laki vaarallisten aineiden kuljetuksista Suomen ja Venäjän välisessä rautatieliikenteessä,,Kansainvälinen sopimus,Voimassa,Finlex
-92,Suomen ja Venäjän välisen rautatiesopimuksen liitteet,TRAFICOM/85865/03.02.02.00/2020,Kansainvälinen sopimus,Voimassa,Finlex
-93,Tornionjoen yhdysradan sopimus (Suomi–Ruotsi),,Kansainvälinen sopimus,Voimassa,Finlex
-94,VNA Suomen ja Venäjän rautatieliikennesopimuksen täytäntöönpanosopimuksen voimaansaattamisesta,,Kansainvälinen sopimus,Voimassa,Finlex
-95,VNA Suomen ja Venäjän välisestä suorasta rautatieliikenteestä,,Kansainvälinen sopimus,Voimassa,Finlex
-96,VNA liikkumispalveluita koskevista olennaisista tiedoista,643/2017,Kansallinen asetus,Voimassa,Finlex
-97,Valtioneuvoston asetus vaarallisten aineiden kuljetuksesta,925/2023,Kansallinen asetus,Voimassa,Finlex
-98,Laki rataverolain kumoamisesta,999/2018,Kansallinen laki,Voimassa,Finlex
-99,Laki vaarallisten aineiden kuljetuksesta,541/2023,Kansallinen laki,Voimassa,Finlex
-100,Rautatiekuljetuslaki,1119/2000,Kansallinen laki,Voimassa,Finlex
-101,Energiaosajärjestelmää koskevan määräyksen kumoaminen,TRAFICOM/495761/03.04.02.00/2023,Määräys,Voimassa,Finlex
-102,Henkilöliikenteen palvelujen kysyntä- ja tarjontatiedot ja taksiliikenteen hintatiedot,TRAFICOM/420990/03.04.03.00/2020,Määräys,Voimassa,Finlex
-103,Kaupunkiraideliikennemääräys,TRAFICOM/837908/03.04.02.00/2025,Määräys,Voimassa,Finlex
-104,Oppilaitosten ja näytönvastaanottajien hyväksymisvaatimukset sekä näyttöjen järjestäminen rautatieliikenteessä,TRAFI/442338/03.04.02.00/2016,Määräys,Voimassa,Finlex
-105,Parametrit kansallisten määräysten luokitteluun (muut kuin YTE:n mukaiset kalustoyksiköt),TRAFI/67436/03.04.02.00/2015,Määräys,Voimassa,Finlex
-106,Rautatieyrityksen toimilupa (kumoamismääräys),TRAFICOM/468998/03.04.02.00/2023,Määräys,Voimassa,Finlex
-107,"Tie- ja raitioliikenteen ohjauslaitteiden värit, rakenne ja mitoitus",TRAFICOM/59914/03.04.03.00/2026,Määräys,Voimassa,Finlex
-108,Vaarallisten aineiden ADR-ajolupa- ja turvallisuusneuvonantajan koe,TRAFICOM/153236/03.04.03.00/2023,Määräys,Voimassa,Finlex
-109,Vaarallisten aineiden kuljetus rautatiellä (VAK 2025),TRAFICOM/463179/03.04.02.00/2024,Määräys,Voimassa,Finlex
-110,Yksityisraiteiden hallinta,TRAFICOM/542355/03.04.02.00/2023,Määräys,Voimassa,Finlex
-111,Määräyshankepäätös: Henkilöliikenteen markkinoiden tiedonkeruu,TRAFICOM/285306/03.04.04.00/2025,Määräyshankepäätös,Säädöshanke,Traficom (PDF)
-112,Määräyshankepäätös: Vaarallisten aineiden kuljetus rautatiellä,TRAFICOM/399702/03.04.02.00/2026,Määräyshankepäätös,Säädöshanke,Traficom (PDF)
-113,Määräyshankepäätös: liikkuva kalusto,TRAFICOM/518238/03.04.02.00/2023,Määräyshankepäätös,Säädöshanke,Finlex
-114,OSJD/GOST-kaluston käyttäminen,534395/03.04.02.01/2024,Ohje,Tarkistettava,Traficom (PDF)
-115,Ohje rautatiekaluston siirtoluvan hakemiseen,TRAFICOM/10962/03.04.02.01/2025,Ohje,Voimassa,Traficom (PDF)
-116,Ohje rautatieliikenteen näytönvastaanottotoiminnasta,TRAFICOM/503002/03.04.02.01/2023,Ohje,Voimassa,Finlex
-117,Raideliikenteen kuljettajien terveydentila- ja soveltuvuusvaatimukset,TRAFICOM/81078/03.04.02.01/2019,Ohje,Voimassa,Traficom (PDF)
-118,Raideliikenteen pienimuotoinen kuljettajatoiminta,TRAFI/189329/03.04.02.01/2018,Ohje,Voimassa,Traficom (PDF)
-119,Rautateiden liikkuvan kaluston koeajolupaprosessi,TRAFICOM/177128/03.04.02.01/2026,Ohje,Voimassa,Traficom (PDF)
-120,Vastuuvakuutus rautatieliikenteen harjoittajille,TRAFICOM/274023/03.04.02.01/2019,Ohje,Voimassa,Traficom (PDF)
-121,Automaattisen ratkaisumenettelyn käyttöönottopäätös (Venäjältä saapuvat tavaravaunut),TRAFICOM/536362/05.02.07.05/2024,Päätös,Voimassa,Traficom (PDF)
-122,"Päätös matkustajamäärän rajoittamisesta, Etelä-Karjala (covid-19)",TRAFICOM/149582/06.04.06.02/2021,Päätös,Päättynyt,Traficom (säädöshaku)
-123,"Päätös matkustajamäärän rajoittamisesta, Etelä-Savo (covid-19)",TRAFICOM/606951/06.04.06.02/2021,Päätös,Päättynyt,Traficom (säädöshaku)
-124,"Päätös matkustajamäärän rajoittamisesta, Keski-Pohjanmaa/Soite (covid-19)",TRAFICOM/240278/06.04.06.02/2021,Päätös,Päättynyt,Traficom (säädöshaku)
-125,"Päätös matkustajamäärän rajoittamisesta, Pirkanmaa (covid-19)",TRAFICOM/105669/06.04.06.02/2021,Päätös,Päättynyt,Traficom (säädöshaku)
-126,"Päätös matkustajamäärän rajoittamisesta, Päijät-Häme (covid-19)",TRAFICOM/99732/06.04.06.02/2021,Päätös,Päättynyt,Traficom (säädöshaku)
-127,"Päätös matkustajamäärän rajoittamisesta, Varsinais-Suomi (covid-19)",TRAFICOM/580746/06.04.06.00/2021,Päätös,Päättynyt,Traficom (säädöshaku)
-128,"Päätös matkustajamäärän rajoittamisesta, Varsinais-Suomi 12.4.2021 (covid-19)",TRAFICOM/111679/06.04.06.02/2021,Päätös,Päättynyt,Traficom (säädöshaku)
-129,"Rajoittamispäätös, HUS-alue 27.3.–25.4.2021 (covid-19)",TRAFICOM/99802/06.04.06.02/2021,Päätös,Päättynyt,Traficom (säädöshaku)
-130,"Rajoittamispäätös, Varsinais-Suomi 25.3.–23.4.2021 (covid-19)",TRAFICOM/111679/06.04.06.02/2021,Päätös,Päättynyt,Traficom (säädöshaku)
-131,Komission suositus matkakupongeista (covid-19),(EU) 2020/648,EU-suositus,Voimassa,EUR-Lex 32020H0648
-132,Suosituksia liikenteen palveluiden tarjoajille (korona),TRAFICOM/356611/04.04.05.03/2020,Suositus,Voimassa,Traficom (PDF)
-133,Suositus oppilaitoksien ja näytön vastaanottajien hyväksynnästä,2011/766/EU,EU-suositus,Voimassa,EUR-Lex 32011H0766
-134,TAF/TAP: telematiikkaosajärjestelmän YTE,(EU) 2026/253,EU-asetus,Voimassa,EUR-Lex 32026R0253
-135,TEN-T-asetus,(EU) 2024/1679,EU-asetus,Voimassa,EUR-Lex 32024R1679 (konsolidoitu 28.6.2024)
-136,HE raideliikennelain ja liikenteen palveluista annetun lain muuttamisesta (ratakapasiteetti),VN/20647/2026 (LVM030:00/2026),Lausuntopyyntö,Säädöshanke,https://uusi.lausuntopalvelu.fi/fi/proposals/a06d06b4-4f09-445e-bcdb-3f538cebdf97
-137,Asetus rautateiden ratakapasiteetin käytöstä yhtenäisellä eurooppalaisella rautatiealueella,(EU) 2026/1184,EU-asetus,Voimassa,EUR-Lex 32026R1184
-138,HE ratalain ja liikennejärjestelmästä ja maanteistä annetun lain muuttamisesta (väylälait),"VN/34389/2025 (LVM057:00/2025), HE 317/2026",Hallituksen esitys,Säädöshanke,Valtioneuvosto
-139,Vaarallisten aineiden ADR-ajolupa- ja turvallisuusneuvonantajan koe (2027),TRAFICOM/506773/03.04.03.00/2026,Määräys,Voimassa,Finlex
+Nro,Säädös,Diaarinumero / säädöksen numero,Tyyppi,Voimassaolo,Antaja,Voimaantulo / pvm,Kuvaus,Linkki,Huomio,Vireillä olevat muutokset,Kansallinen täytäntöönpano / EU-tausta,Direktiivin asema
+1,"CCS YTE (ohjaus-, hallinta- ja merkinanto)",(EU) 2023/1695,EU-asetus,Voimassa,Euroopan komissio,8.10.2023,Täytäntöönpanoasetus (EU) 2023/1695.,EUR-Lex 32023R1695 (konsolidoitu 5.5.2026),,,,
+2,CER-direktiivi kriittisten toimijoiden häiriönsietokyvystä,(EU) 2022/2557,EU-direktiivi,Voimassa,Euroopan parlamentti ja neuvosto,16.1.2023,Kriittisten toimijoiden fyysinen häiriönsietokyky.,EUR-Lex 32022L2557 (konsolidoitu 27.12.2022),,,"Kansallisesti: Laki yhteiskunnan kriittisen infrastruktuurin suojaamisesta ja häiriönsietokyvyn parantamisesta 310/2025 (Nro 13), 1 §.","Ei sovelleta suoraan (direktiivi), pantu täytäntöön: Laki yhteiskunnan kriittisen infrastruktuurin suojaamisesta ja häiriönsietokyvyn parantamisesta 310/2025 (Nro 13). Taustalähde; sitovat vaatimukset kansallisesta säädöksestä."
+3,Delegoitu asetus keskeisten palvelujen luettelosta (CER),(EU) 2023/2450,EU-asetus,Voimassa,Euroopan komissio,19.11.2023,CER-direktiivin nojalla annettu luettelo keskeisistä palveluista. Delegoitu asetus (EU) 2023/2450.,EUR-Lex 32023R2450,,,"Suoraan sovellettava EU-säädös. Täydentää CER-direktiiviä (Nro 2), jonka kansallinen laki on 310/2025 (Nro 13).",
+4,NIS2-direktiivi,(EU) 2022/2555,EU-direktiivi,Voimassa,Euroopan parlamentti ja neuvosto,16.1.2023,Kyberturvallisuuden yhteinen korkea taso EU:ssa.,EUR-Lex 32022L2555 (konsolidoitu 27.12.2022),,,Kansallisesti: Kyberturvallisuuslaki 124/2025 (Nro 12).,"Ei sovelleta suoraan (direktiivi), pantu täytäntöön: Kyberturvallisuuslaki 124/2025 (Nro 12). Taustalähde; sitovat vaatimukset kansallisesta säädöksestä."
+5,OPE YTE (käyttötoiminta ja liikenteen hallinta),(EU) 2019/773,EU-asetus,Voimassa,Euroopan komissio,16.6.2019,Käyttötoiminnan ja liikenteen hallinnan YTE. Täytäntöönpanoasetus (EU) 2019/773.,EUR-Lex 32019R0773 (konsolidoitu 31.3.2025),,,,
+6,Turvallisuusdirektiivi,(EU) 2016/798,EU-direktiivi,Voimassa,Euroopan parlamentti ja neuvosto,15.6.2016,Rautatieturvallisuusdirektiivi (uudelleenlaadittu).,EUR-Lex 32016L0798 (konsolidoitu 23.10.2020),,,"Kansallisesti: Raideliikennelaki 1302/2018 (Nro 14), 2 §.","Ei sovelleta suoraan (direktiivi), pantu täytäntöön: Raideliikennelaki 1302/2018 (Nro 14). Taustalähde; sitovat vaatimukset kansallisesta säädöksestä."
+7,YTM riskien arvioinnista,(EU) N:o 402/2013,EU-asetus,Voimassa,Euroopan komissio,23.5.2013,Täytäntöönpanoasetus riskien arviointia koskevasta yhteisestä turvallisuusmenetelmästä (kumosi asetuksen 352/2009). Täytäntöönpanoasetus (EU) N:o 402/2013.,EUR-Lex 32013R0402 (konsolidoitu 3.8.2015),,,,
+8,YTM turvallisuusjohtamisjärjestelmistä,(EU) 2018/762,EU-asetus,Voimassa,Euroopan komissio,14.6.2018,Delegoitu asetus (EU) 2018/762 turvallisuusjohtamisjärjestelmän vaatimuksista.,EUR-Lex 32018R0762 (konsolidoitu 16.6.2020),,,,
+9,Yhteentoimivuusdirektiivi,(EU) 2016/797,EU-direktiivi,Voimassa,Euroopan parlamentti ja neuvosto,15.6.2016,Rautatiejärjestelmän yhteentoimivuus EU:ssa.,EUR-Lex 32016L0797 (konsolidoitu 2.8.2026),,,"Kansallisesti: Raideliikennelaki 1302/2018 (Nro 14), 2 §.","Ei sovelleta suoraan (direktiivi), pantu täytäntöön: Raideliikennelaki 1302/2018 (Nro 14). Taustalähde; sitovat vaatimukset kansallisesta säädöksestä."
+10,VNA rautatieliikenteen aikataulukaudesta ja ratakapasiteetin jakamisesta,1308/2018,Kansallinen asetus,Voimassa,Valtioneuvosto,1.1.2019,Aikataulukausi ja ratakapasiteetin jakaminen.,Finlex,,HE VN/20647/2026 (Nro 136): ratakapasiteetin jakamista koskeva VNA esitetään kumottavaksi (todennäköisesti tämä asetus; vahvistettava esityksestä).,,
+11,Valtioneuvoston asetus rautatiejärjestelmän yhteentoimivuudesta,284/2019,Kansallinen asetus,Voimassa,Valtioneuvosto,16.6.2019,Kumosi asetuksen 372/2011.,Finlex,,,,
+12,Kyberturvallisuuslaki,124/2025,Kansallinen laki,Voimassa,Eduskunta,8.4.2025,Kyberturvallisuusriskien hallinta (NIS2-täytäntöönpano).,Finlex,"Muutettu lailla 1115/2026 (17 §, voimaan 1.1.2027), ks. muutosloki 12.12.2026.",,EU-tausta: NIS2-direktiivi (EU) 2022/2555 (Nro 4).,
+13,Laki yhteiskunnan kriittisen infrastruktuurin suojaamisesta ja häiriönsietokyvyn parantamisesta,310/2025,Kansallinen laki,Voimassa,Eduskunta,1.7.2025,"CER-direktiivin täytäntöönpano, kriittisten toimijoiden velvollisuudet.",Finlex,,,"EU-tausta: CER-direktiivi (EU) 2022/2557 (Nro 2), 1 §.",
+14,Raideliikennelaki,1302/2018,Kansallinen laki,Voimassa,Eduskunta,1.1.2019,"Raideliikenteen turvallisuus, yhteentoimivuus ja rataverkon käyttö.",Finlex,,"HE VN/20647/2026 (Nro 136, lausuntoaika päättyy 3.2.2027): esitetään 17 luvun (ratakapasiteetti) kumoamista ja muita muutoksia.","EU-tausta: yhteentoimivuusdirektiivi 2016/797 (Nro 9) ja turvallisuusdirektiivi 2016/798 (Nro 6), 2 §; SERA-direktiivi 2012/34/EU (Nro 36), 3 §. Veturinkuljettajadirektiiviin 2007/59/EY (Nro 80) viitataan 8 §:ssä vain kansallisten sääntöjen ilmoitusmenettelyn yhteydessä; direktiivin täytäntöönpano on laissa liikenteen palveluista (Nro 44).",
+15,Traficomin lausuntopyynnöt,,Lausuntopyyntö,Säädöshanke,Traficom,18.3.2025,Traficomin lausuntopyynnöt Lausuntopalvelu.fi:ssä.,Lausuntopalvelu,"Seurantalähde, ei säädös. Vanha lausuntopalvelu.fi on käytettävissä vain vuoden 2026 loppuun; uusi osoite: https://uusi.lausuntopalvelu.fi/fi/proposals (havaittu 12.12.2026).",,,
+16,Käyttötoiminta ja liikenteenhallinta rautatiejärjestelmässä,TRAFICOM/364417/03.04.02.00/2023,Määräys,Voimassa,Traficom,26.3.2024,Kumosi Trafin vastaavan määräyksen.,Traficom (PDF),,,,
+17,Pre-FRMCS-dataradiotoiminta,TRAFICOM/328892/03.04.02.00/2026,Määräys,Voimassa,Traficom,3.6.2026,Digirata-hankkeen kansallinen sääntö kaupallisiin radioverkkoihin perustuvasta dataradiotoiminnasta.,Finlex,,,,
+18,Raideliikenteen häiriöiden ilmoittaminen,TRAFICOM/72302/03.04.02.00/2024,Määräys,Voimassa,Traficom,24.4.2025,Häiriöiden ilmoittaminen Traficomille (raideliikennelaki ja kyberturvallisuuslaki).,Finlex,,,,
+19,"Rautateiden ohjaus-, hallinta- ja merkinanto-osajärjestelmä",TRAFICOM/251470/03.04.02.00/2019,Määräys,Voimassa,Traficom,15.7.2019,"Ohjaus-, hallinta- ja merkinanto-osajärjestelmän vaatimukset (raideliikennelaki 4 § 28 k).",Finlex,Päivityshanke vireillä (ks. määräyshankepäätös 11.10.2023).,,,
+20,Rautatiejärjestelmän turvallisuus,TRAFICOM/138582/03.04.02.00/2019,Määräys,Voimassa,Traficom,16.6.2019,"Sovelletaan rautatieliikenteen harjoittamiseen, rataverkon hallintaan ja kaluston kunnossapitoon.",Finlex,,,,
+21,Valmiussuunnittelun järjestäminen liikennejärjestelmässä,TRAFICOM/240833/03.04.04.00/2025,Määräys,Voimassa,Traficom,26.11.2025,"Valmiussuunnitelman laadinta ilmailussa, raide- ja tieliikenteessä.",Finlex,,,,
+22,"Määräyshankepäätös: ohjaus-, hallinta- ja merkinanto-osajärjestelmä",TRAFICOM/132914/03.04.02.00/2023,Määräyshankepäätös,Säädöshanke,Traficom,11.10.2023,Päivitystarpeet Digirata (ERTMS) -hankkeesta.,Finlex,"Vireillä oleva hanke: tarkista, onko päivitetty määräys jo annettu.",,,
+23,Ohje valmiussuunnitelman laatimiseksi raideliikenteessä,TRAFICOM/850627/03.04.02.01/2025,Ohje,Voimassa,Traficom,16.3.2026,Valmiussuunnitelmamääräyksen vaatimukset käytännössä.,Traficom (PDF),,,,
+24,Suositus kyberturvallisuuden edistämisestä raideliikenteessä,TRAFICOM/517957/03.04.02.01/2022,Suositus,Voimassa,Traficom,30.1.2023,Traficomin kyberturvallisuussuositus raideliikenteelle.,Traficom (PDF),,,,
+25,Asetus EY-tarkastusmenettelyistä ja EY-vakuutusten malleista,(EU) 2019/250,EU-asetus,Voimassa,Euroopan komissio,5.3.2019,EY-vakuutusten ja -todistusten mallit. Täytäntöönpanoasetus (EU) 2019/250.,EUR-Lex 32019R0250 (konsolidoitu 16.6.2020),,,,
+26,Asetus YTE:jen soveltamatta jättämisen menettelyistä,(EU) 2020/424,EU-asetus,Voimassa,Euroopan komissio,9.4.2020,Täytäntöönpanoasetus (EU) 2020/424.,EUR-Lex 32020R0424,,,,
+27,Asetus onnettomuus- ja vaaratilanneraporttien rakenteesta,(EU) 2020/572,EU-asetus,Voimassa,Euroopan komissio,17.5.2020,Täytäntöönpanoasetus (EU) 2020/572 tutkintaselostusten raportointirakenteesta.,EUR-Lex 32020R0572 (konsolidoitu 27.4.2020),,,,
+28,Asetus turvallisuustodistusten myöntämisen käytännön järjestelyistä,(EU) 2018/763,EU-asetus,Voimassa,Euroopan komissio,14.6.2018,Täytäntöönpanoasetus (EU) 2018/763 yhtenäisistä turvallisuustodistuksista.,EUR-Lex 32018R0763 (konsolidoitu 16.6.2020),,,,
+29,ERA-asetus,(EU) 2016/796,EU-asetus,Voimassa,Euroopan parlamentti ja neuvosto,15.6.2016,Euroopan unionin rautatievirasto.,EUR-Lex 32016R0796,,,,
+30,INF YTE (infrastruktuuri),(EU) N:o 1299/2014,EU-asetus,Voimassa,Euroopan komissio,1.1.2015,Asetus (EU) N:o 1299/2014.,EUR-Lex 32014R1299 (konsolidoitu 28.9.2023),,,,
+31,Päätös YTE:jen erityisistä tavoitteista,(EU) 2017/1474,EU-päätös,Voimassa,Euroopan komissio,4.9.2017,YTE:jen laatimisen ja tarkistamisen tavoitteet. Delegoitu päätös (EU) 2017/1474.,EUR-Lex 32017D1474 (konsolidoitu 15.8.2017),,,,
+32,Päätös rautatiejärjestelmän yhteisistä turvallisuustavoitteista,2012/226/EU,EU-päätös,Voimassa,Euroopan komissio,17.5.2012,Komission päätös yhteisten turvallisuustavoitteiden toisesta erästä. Päätös 2012/226/EU.,EUR-Lex 32012D0226 (konsolidoitu 13.12.2013),,,,
+33,Päätös rautatiejärjestelmän yhdenmukaistetuista standardeista,(EU) 2023/2584,EU-päätös,Voimassa,Euroopan komissio,21.11.2023,Täytäntöönpanopäätös (EU) 2023/2584. Muutettu päätöksillä (EU) 2025/424 ja (EU) 2026/803.,EUR-Lex 32023D2584 (konsolidoitu 6.9.2026),Korvaa ja kumoaa päätöksen (EU) 2020/453 21.11.2023 alkaen (Cellar). Rivi päivitetty 17.11.2026. EUR-Lex tarkistettu 17.11.2026.,,,
+34,Päätös tarkastusmenettelyiden moduuleista,2010/713/EU,EU-päätös,Voimassa,Euroopan komissio,30.3.2010,Vaatimustenmukaisuuden arviointimoduulit. Päätös 2010/713/EU.,EUR-Lex 32010D0713,,,,
+35,RINF-asetus (infrastruktuurirekisteri),(EU) 2019/777,EU-asetus,Voimassa,Euroopan komissio,27.5.2019,Täytäntöönpanoasetus (EU) 2019/777 rautatieinfrastruktuurirekisteristä.,EUR-Lex 32019R0777 (konsolidoitu 28.9.2023),,,,
+36,SERA-direktiivi (rautatiemarkkinat),2012/34/EU,EU-direktiivi,Voimassa,Euroopan parlamentti ja neuvosto,15.12.2012,Rautatieinfrastruktuurin käyttö kotimaan ja kansainvälisessä liikenteessä. Direktiivi 2012/34/EU.,EUR-Lex 32012L0034 (konsolidoitu 1.1.2019),,"Muutettu asetuksella (EU) 2026/1184 (Nro 137), voimaan 12.6.2026.","Kansallisesti: Raideliikennelaki 1302/2018 (Nro 14), 3 §.","Ei sovelleta suoraan (direktiivi), pantu täytäntöön: Raideliikennelaki 1302/2018 (Nro 14). Taustalähde; sitovat vaatimukset kansallisesta säädöksestä."
+37,Suositus turvallisuuslupien myöntämisestä,(EU) 2019/780,EU-suositus,Voimassa,Euroopan komissio,16.6.2019,Komission suositus turvallisuuslupien käytännön järjestelyistä rataverkon haltijoille.,EUR-Lex 32019H0780,,,,
+38,TAF YTE (tavaraliikenteen telemaattiset sovellukset),(EU) N:o 1305/2014,EU-asetus,Kumottu,Euroopan komissio,1.1.2015,Tavaraliikenteen telemaattiset sovellukset. Asetus (EU) N:o 1305/2014.,EUR-Lex 32014R1305 (KUMOTTU),"KUMOTTU: voimassaolo päättyi 1.3.2026, kumottu täytäntöönpanoasetuksella (EU) 2026/253 (Nro 134). EUR-Lex tarkistettu 17.11.2026.",,,
+39,TAP YTE (henkilöliikenteen telemaattiset sovellukset),(EU) N:o 454/2011,EU-asetus,Kumottu,Euroopan komissio,13.5.2011,Henkilöliikenteen telemaattiset sovellukset. Asetus (EU) N:o 454/2011.,EUR-Lex 32011R0454 (KUMOTTU),"KUMOTTU: voimassaolo päättyi 1.3.2026, kumottu täytäntöönpanoasetuksella (EU) 2026/253 (Nro 134). EUR-Lex tarkistettu 17.11.2026.",,,
+40,YTM omavalvonnasta,(EU) N:o 1078/2012,EU-asetus,Voimassa,Euroopan komissio,7.12.2012,Asetus omavalvontaa koskevasta yhteisestä turvallisuusmenetelmästä. Asetus (EU) N:o 1078/2012.,EUR-Lex 32012R1078,,,,
+41,YTM turvallisuusjohtamisjärjestelmien valvonnasta,(EU) 2018/761,EU-asetus,Voimassa,Euroopan komissio,14.6.2018,Delegoitu asetus viranomaisvalvonnasta turvallisuustodistuksen tai -luvan myöntämisen jälkeen. Delegoitu asetus (EU) 2018/761.,EUR-Lex 32018R0761 (konsolidoitu 16.6.2020),,,,
+42,YTM turvallisuustavoitteiden saavuttamisen arvioinnista,2009/460/EY,EU-päätös,Voimassa,Euroopan komissio,3.7.2009,Komission päätös yhteisestä turvallisuusmenetelmästä turvallisuustavoitteiden arviointiin. Päätös 2009/460/EY.,EUR-Lex 32009D0460 (konsolidoitu 13.6.2009),,,,
+43,VNA rautatieliikenteen harjoittajille tarjottavista palveluista,1489/2015,Kansallinen asetus,Voimassa,Valtioneuvosto,18.12.2015,"Rataverkon peruspalvelut, radankäyttöoikeus, palvelupaikat.",Finlex,,,,
+44,Laki liikenteen palveluista,320/2017,Kansallinen laki,Voimassa,Eduskunta,1.7.2017,"Liikenteen palvelut, henkilöluvat ja liikenneasioiden rekisteri.",Finlex,,"HE VN/20647/2026 (Nro 136, lausuntoaika päättyy 3.2.2027): muutosehdotus.","EU-tausta: veturinkuljettajadirektiivi 2007/59/EY (Nro 80), II osa 8 luku (Rautatieliikenteen pätevyydet) ja 9 luku (kuljettajakoulutus); lisätodistusrekisteri päätöksen 2010/17/EY (Nro 73) mukaisesti.",
+45,Raideliikennevastuulaki,113/1999,Kansallinen laki,Voimassa,Eduskunta,1.9.1999,Henkilö- ja esinevahinkojen korvaaminen raideliikenteessä.,Finlex,,,,
+46,Ratalaki,110/2007,Kansallinen laki,Voimassa,Eduskunta,1.1.2008,Rautateiden ylläpito ja kehittäminen.,Finlex,"Muutos vireillä: HE 317/2026 (Nro 138), ks. muutosloki 12.12.2026.",,,
+47,Turvallisuustutkintalaki,525/2011,Kansallinen laki,Voimassa,Eduskunta,1.6.2011,Onnettomuuksien ja vaaratilanteiden turvallisuustutkinta.,Finlex,"Muutettu lailla 1114/2026 (voimaan 1.1.2027), ks. muutosloki 12.12.2026.",,,
+48,Esteettömyys rautatiejärjestelmässä,TRAFI/8596/03.04.02.00/2014,Määräys,Voimassa,Trafi (nyk. Traficom),1.1.2015,Koskee myös käyttötoimintaa ja liikenteen hallintaa.,Finlex,,,,
+49,Määräys rautateiden liikkuva kalusto,TRAFICOM/224601/03.04.02.00/2021,Määräys,Voimassa,Traficom,19.4.2022,Liikkuvan kaluston osajärjestelmä.,Finlex,Päivityshanke vireillä (ks. määräyshankepäätös liikkuva kalusto).,,,
+50,Määräys rautatiejärjestelmän infrastruktuuriosajärjestelmästä,TRAFICOM/490734/03.04.02.00/2023,Määräys,Voimassa,Traficom,15.11.2023,Korvaa määräyksen TRAFI/8591/03.04.02.00/2014.,Finlex,,,,
+51,Vaatimustenmukaisuuden ja käyttöönsoveltuvuuden arviointimenettelyjen ja EY-tarkastusmenettelyn moduulit,TRAFI/3051/03.04.02.00/2011,Määräys,Voimassa,Trafi (nyk. Traficom),15.4.2011,Pannaan täytäntöön komission päätös 2010/713/EU.,Finlex,,,,
+52,Ohje turvallisuuskertomuksesta rautatieliikenteen harjoittajille ja rataverkon haltijoille,TRAFICOM/124600/03.04.02.01/2025,Ohje,Voimassa,Traficom,10.12.2025,Turvallisuuskertomuksen laadinta.,Traficom (PDF),,,,
+53,Yhtenäisen turvallisuustodistuksen hakuopas,TRAFICOM/578701/03.04.02.01/2023,Ohje,Voimassa,Traficom,25.10.2023,"Turvallisuustodistuksen haku, kun käsittelijä on Traficom.",Traficom (PDF),,,,
+54,Asetus rautatiemarkkinoiden tukitoimista (covid-19),(EU) 2020/1429,EU-asetus,Voimassa,Euroopan parlamentti ja neuvosto,13.10.2020,Väliaikaiset toimenpiteet rautatiemarkkinoille.,EUR-Lex 32020R1429 (konsolidoitu 1.7.2022),"Koronaan liittyvä, todennäköisesti vanhentunut. EUR-Lex tarkistettu 17.11.2026.",,,
+55,Asetus rautatieliikenteen matkustajien oikeuksista,(EU) 2021/782,EU-asetus,Voimassa,Euroopan parlamentti ja neuvosto,6.6.2021,"Matkustajien oikeudet ja velvollisuudet (uudelleenlaadittu), sovelletaan 7.6.2023 alkaen.",EUR-Lex 32021R0782 (konsolidoitu 17.5.2021),,,,
+56,Asetus ERA:n valituslautakunnasta,(EU) 2018/867,EU-asetus,Voimassa,Euroopan komissio,4.7.2018,Täytäntöönpanoasetus (EU) 2018/867.,EUR-Lex 32018R0867,,,,
+57,Asetus lupakirjojen ja lisätodistusten asiakirjamalleista,(EU) N:o 36/2010,EU-asetus,Voimassa,Euroopan komissio,8.2.2010,Lupakirjojen ja lisätodistusten mallit. Asetus (EU) N:o 36/2010.,EUR-Lex 32010R0036 (konsolidoitu 1.7.2013),,,,
+58,Asetus markkinoillesaattamislupien ja tyyppihyväksyntöjen käytännön järjestelyistä,(EU) 2018/545,EU-asetus,Voimassa,Euroopan komissio,26.4.2018,Kalustoyksiköiden markkinoillesaattamislupa ja tyyppihyväksyntä. Täytäntöönpanoasetus (EU) 2018/545.,EUR-Lex 32018R0545 (konsolidoitu 16.6.2020),,,,
+59,Delegoitu asetus eFTI-tietojoukoista,(EU) 2024/2024,EU-asetus,Voimassa,Euroopan komissio,9.1.2025,Yhteinen eFTI-tietojoukko.,EUR-Lex 32024R2024,,,,
+60,Direktiivi vaarallisten aineiden sisämaankuljetuksista,2008/68/EY,EU-direktiivi,Voimassa,Euroopan parlamentti ja neuvosto,20.10.2008,Vaarallisten aineiden sisämaankuljetukset (konsolidoitu 12.5.2026).,EUR-Lex 32008L0068 (konsolidoitu 12.5.2026),"Muutos säädöksellä 32026L2154 (27.12.2026), ks. muutosloki 12.12.2026.",,Kansallisesti: Laki vaarallisten aineiden kuljetuksesta 541/2023 (Nro 99). Direktiiviviittaus 2008/68/EY on lisätty lain tekstiin oikaisuna; vahvistettu Finlexin ajantasaisesta tekstistä 1.12.2026.,"Ei sovelleta suoraan (direktiivi), pantu täytäntöön: Laki vaarallisten aineiden kuljetuksesta 541/2023 (Nro 99); direktiiviviittaus vahvistettu Finlexin oikaisuilmoituksesta (sk20230541_1). Taustalähde; sitovat vaatimukset kansallisesta säädöksestä."
+61,Direktiivi kuljetettavista painelaitteista,2010/35/EU,EU-direktiivi,Voimassa,Euroopan parlamentti ja neuvosto,20.7.2010,Kuljetettavat painelaitteet.,EUR-Lex 32010L0035 (konsolidoitu 30.5.2026),,,"Kansallisesti: Laki vaarallisten aineiden kuljetuksesta 541/2023 (Nro 99), 3 §.","Ei sovelleta suoraan (direktiivi), pantu täytäntöön: Laki vaarallisten aineiden kuljetuksesta 541/2023 (Nro 99), 3 §. Taustalähde; sitovat vaatimukset kansallisesta säädöksestä."
+62,ECM-asetus (kalustoyksiköiden kunnossapito),(EU) 2019/779,EU-asetus,Voimassa,Euroopan komissio,16.6.2019,"Täytäntöönpanoasetus (EU) 2019/779, kunnossapidosta vastaavien yksiköiden sertifiointi.",EUR-Lex 32019R0779 (konsolidoitu 16.6.2020),,,,
+63,ENE YTE (energia),(EU) N:o 1301/2014,EU-asetus,Voimassa,Euroopan komissio,1.1.2015,Muutettu täytäntöönpanoasetuksella (EU) 2023/1694. Perussäädös: asetus (EU) N:o 1301/2014.,EUR-Lex 32014R1301 (konsolidoitu 28.9.2023),,,,
+64,ERA:n maksuasetus,(EU) 2018/764,EU-asetus,Voimassa,Euroopan komissio,14.6.2018,Täytäntöönpanoasetus (EU) 2018/764.,EUR-Lex 32018R0764 (konsolidoitu 1.10.2024),,,,
+65,EVR-päätös (kalustorekisteri),(EU) 2018/1614,EU-päätös,Voimassa,Euroopan komissio,14.11.2018,Kalustorekistereitä koskevat eritelmät. Täytäntöönpanopäätös (EU) 2018/1614.,EUR-Lex 32018D1614 (konsolidoitu 26.10.2018),,,,
+66,LOC & PAS YTE (veturit ja matkustajavaunut),(EU) N:o 1302/2014,EU-asetus,Voimassa,Euroopan komissio,1.1.2015,Muutettu täytäntöönpanoasetuksella (EU) 2023/1694. Perussäädös: asetus (EU) N:o 1302/2014.,EUR-Lex 32014R1302 (konsolidoitu 27.4.2025),,,,
+67,Matkustajanoikeusasetus (vanha),(EY) N:o 1371/2007,EU-asetus,Kumottu,Euroopan parlamentti ja neuvosto,3.12.2009,Rautatieliikenteen matkustajien oikeudet ja velvollisuudet. Asetus (EY) N:o 1371/2007.,EUR-Lex 32007R1371 (KUMOTTU),"KUMOTTU: voimassaolo päättyi 6.6.2023, kumottu asetuksella (EU) 2021/782 (Nro 55). EUR-Lex tarkistettu 17.11.2026.",,,
+68,Melu YTE,(EU) N:o 1304/2014,EU-asetus,Voimassa,Euroopan komissio,10.8.2023,Muutettu täytäntöönpanoasetuksella (EU) 2023/1694. Perussäädös: asetus (EU) N:o 1304/2014.,EUR-Lex 32014R1304 (konsolidoitu 28.9.2023),,,,
+69,PRM YTE (esteettömyys),(EU) N:o 1300/2014,EU-asetus,Voimassa,Euroopan komissio,1.1.2015,Esteettömyyttä koskeva YTE. Asetus (EU) N:o 1300/2014.,EUR-Lex 32014R1300 (konsolidoitu 28.9.2023),,,,
+70,Painelaiteasetus,2010/35/EU,EU-direktiivi,Voimassa,Euroopan parlamentti ja neuvosto,20.7.2010,Kuljetettavat painelaitteet.,EUR-Lex 32010L0035 (konsolidoitu 30.5.2026),Sama säädös kuin direktiivi 2010/35/EU (kaksi merkintää Traficomin listalla). EUR-Lex tarkistettu 17.11.2026.,,"Sama direktiivi 2010/35/EU kuin Nro 61. Kansallisesti: Laki vaarallisten aineiden kuljetuksesta 541/2023 (Nro 99), 3 §.","Ei sovelleta suoraan (direktiivi), pantu täytäntöön: Laki vaarallisten aineiden kuljetuksesta 541/2023 (Nro 99), 3 §. Sama direktiivi 2010/35/EU kuin Nro 61 (rivin nimi 'asetus' on harhaanjohtava). Taustalähde; sitovat vaatimukset kansallisesta säädöksestä."
+71,Päätös ERATV:stä (kalustotyyppirekisteri),2011/665/EU,EU-päätös,Voimassa,Euroopan komissio,10.8.2023,Täytäntöönpanopäätös (EU) 2023/1696. Perussäädös: täytäntöönpanopäätös 2011/665/EU.,EUR-Lex 32011D0665 (konsolidoitu 27.4.2025),,,,
+72,Päätös kalustoa koskevien kansallisten sääntöjen vertailuasiakirjasta,2011/155/EU,EU-päätös,Voimassa,Euroopan komissio,30.3.2011,Direktiivin 2008/57/EY vertailuasiakirja. Päätös 2011/155/EU.,EUR-Lex 32011D0155,,,,
+73,Päätös lupakirja- ja lisätodistusrekistereistä,2010/17/EY,EU-päätös,Voimassa,Euroopan komissio,2.2.2010,Kuljettajien lupakirja- ja lisätodistusrekisterien perusparametrit. Päätös 2010/17/EY.,EUR-Lex 32010D0017 (konsolidoitu 13.1.2010),,,,
+74,Päätös lupakirjatiedonvaihdon pilottihankkeesta (IMI),2014/89/EU,EU-päätös,Voimassa,Euroopan komissio,7.3.2014,Hallinnollinen yhteistyö IMI-järjestelmässä. Täytäntöönpanopäätös 2014/89/EU.,EUR-Lex 32014D0089,,,,
+75,Päätös oppilaitoksien ja näytön vastaanottajien hyväksynnästä,2011/765/EU,EU-päätös,Voimassa,Euroopan komissio,19.12.2011,Veturinkuljettajien koulutuskeskusten tunnustamisperusteet. Päätös 2011/765/EU.,EUR-Lex 32011D0765,,,,
+76,SRT YTE (tunnelit),(EU) N:o 1303/2014,EU-asetus,Voimassa,Euroopan komissio,1.1.2015,Rautatietunneleiden turvallisuus. Asetus (EU) N:o 1303/2014.,EUR-Lex 32014R1303 (konsolidoitu 29.1.2024),,,,
+77,TEN-T-asetus (vanha),(EU) N:o 1315/2013,EU-asetus,Kumottu,Euroopan parlamentti ja neuvosto,21.12.2013,Euroopan laajuisen liikenneverkon suuntaviivat. Asetus (EU) N:o 1315/2013.,EUR-Lex 32013R1315 (KUMOTTU),"KUMOTTU: voimassaolo päättyi 17.7.2024, kumottu asetuksella (EU) 2024/1679 (Nro 135). EUR-Lex tarkistettu 17.11.2026.",,,
+78,Toimilupa-asetus,(EU) 2015/171,EU-asetus,Voimassa,Euroopan komissio,25.2.2015,Toimilupa-asiakirjan yhteinen malli ja toimilupamenettely. Täytäntöönpanoasetus (EU) 2015/171.,EUR-Lex 32015R0171 (konsolidoitu 5.2.2015),,,,
+79,Täytäntöönpanoasetus sähköisistä kuljetustiedoista,(EU) 2024/1942,EU-asetus,Voimassa,Euroopan komissio,9.1.2025,Viranomaisten pääsy sähköisiin kuljetustietoihin (eFTI).,EUR-Lex 32024R1942 (konsolidoitu 20.12.2024),,,,
+80,Veturinkuljettajadirektiivi,2007/59/EY,EU-direktiivi,Voimassa,Euroopan parlamentti ja neuvosto,4.12.2007,Veturinkuljettajien hyväksyminen. Direktiivi 2007/59/EY.,EUR-Lex 32007L0059 (konsolidoitu 8.7.2019),,,"Kansallisesti: Laki liikenteen palveluista 320/2017 (Nro 44), II osa 8 luku (Rautatieliikenteen pätevyydet) ja 9 luku (Rautatieliikenteen kuljettajakoulutus). Raideliikennelaki 1302/2018 (Nro 14), 8 §, mainitsee direktiivin vain kansallisten sääntöjen ilmoitusmenettelyn yhteydessä. Vahvistettu Finlexin ajantasaisesta tekstistä 1.12.2026.","Ei sovelleta suoraan (direktiivi), pantu täytäntöön: Laki liikenteen palveluista 320/2017 (Nro 44), II osa 8 luku (kuljettajan lupa ja lupakirja, lisätodistus, terveysvaatimukset, lisätodistusrekisteri) ja 9 luku (kuljettajakoulutus). Lain teksti viittaa direktiiviin suoraan (liitteet II ja IV; lisätodistusrekisteri komission päätöksen 2010/17/EY mukaisesti, Nro 73) ja määrittelee termin veturinkuljettajadirektiivi. Taustalähde; sitovat vaatimukset kansallisesta säädöksestä."
+81,WAG YTE (tavaravaunut),(EU) N:o 321/2013,EU-asetus,Voimassa,Euroopan komissio,13.4.2013,Muutettu täytäntöönpanoasetuksella (EU) 2023/1694. Perussäädös: asetus (EU) N:o 321/2013.,EUR-Lex 32013R0321 (konsolidoitu 4.11.2025),,,,
+82,eFTI-asetus,(EU) 2020/1056,EU-asetus,Voimassa,Euroopan parlamentti ja neuvosto,20.8.2020,Sähköiset kuljetustiedot.,EUR-Lex 32020R1056 (konsolidoitu 9.1.2025),,,,
+83,COTIF liite C (RID 2025),,Kansainvälinen sopimus,Voimassa,OTIF (LVM:n ilmoitus),18.12.2024,RID-muutosten voimaantulo.,OTIF,,,,
+84,COTIF liite F (APTU) 2017,,Kansainvälinen sopimus,Voimassa,OTIF (LVM:n ilmoitus),1.12.2017,LVM:n ilmoitus COTIF liitteen F muutoksista.,Finlex,,,,
+85,COTIF liite F (APTU) ja liite G (ATMF) 2015,,Kansainvälinen sopimus,Voimassa,OTIF (LVM:n ilmoitus),1.1.2015,LVM:n ilmoitus COTIF liitteiden F ja G muutoksista.,Finlex,,,,
+86,COTIF liite F (APTU) ja liite G (ATMF) tavaravaunut,,Kansainvälinen sopimus,Voimassa,OTIF (LVM:n ilmoitus),1.1.2014,Tavaravaunuja koskevat tekniset määräykset.,Finlex,,,,
+87,COTIF liite F (APTU) ja määräykset (UTP GEN-G),,Kansainvälinen sopimus,Voimassa,OTIF (LVM:n ilmoitus),1.12.2016,Riskien arvioinnin yhteiset turvallisuusmenetelmät (UTP GEN-G).,Finlex,,,,
+88,COTIF liite G (ATMF) ja (UTP Noise),,Kansainvälinen sopimus,Voimassa,OTIF (LVM:n ilmoitus),1.12.2015,COTIF liitteen G muutokset ja melua koskevat tekniset määräykset.,Finlex,,,,
+89,Kansainvälisiä rautatiekuljetuksia koskeva yleissopimus (COTIF),,Kansainvälinen sopimus,Voimassa,OTIF (Suomessa laki 4/1985),1.5.1985,Laki COTIF-yleissopimuksen määräysten hyväksymisestä (4/1985).,Finlex,,,,
+90,Laki Suomen ja Venäjän välisen rautatieliikennesopimuksen määräysten voimaansaattamisesta,,Kansainvälinen sopimus,Voimassa,Eduskunta,22.12.2016,Kumosi lain 625/1997.,Finlex,,,,
+91,Laki vaarallisten aineiden kuljetuksista Suomen ja Venäjän välisessä rautatieliikenteessä,,Kansainvälinen sopimus,Voimassa,Eduskunta,30.8.2014,Suomen ja Venäjän välinen sopimus.,Finlex,,,,
+92,Suomen ja Venäjän välisen rautatiesopimuksen liitteet,TRAFICOM/85865/03.02.02.00/2020,Kansainvälinen sopimus,Voimassa,Valtioneuvosto,28.2.2022,Sopimuksen liitteiden muutokset.,Finlex,,,,
+93,Tornionjoen yhdysradan sopimus (Suomi–Ruotsi),,Kansainvälinen sopimus,Voimassa,Suomi ja Ruotsi (valtiosopimus),28.6.1924,Yhdysradan hoito ja ylläpito.,Finlex,,,,
+94,VNA Suomen ja Venäjän rautatieliikennesopimuksen täytäntöönpanosopimuksen voimaansaattamisesta,,Kansainvälinen sopimus,Voimassa,Valtioneuvosto,22.12.2016,Suomen ja Venäjän välinen suora kansainvälinen rautatieliikenne.,Finlex,,,,
+95,VNA Suomen ja Venäjän välisestä suorasta rautatieliikenteestä,,Kansainvälinen sopimus,Voimassa,Valtioneuvosto,22.12.2016,Sopimuksen voimaansaattaminen.,Finlex,,,,
+96,VNA liikkumispalveluita koskevista olennaisista tiedoista,643/2017,Kansallinen asetus,Voimassa,Valtioneuvosto,1.1.2018,Liikkumispalveluiden olennaiset tiedot rajapintoihin.,Finlex,,,,
+97,Valtioneuvoston asetus vaarallisten aineiden kuljetuksesta,925/2023,Kansallinen asetus,Voimassa,Valtioneuvosto,1.9.2023,Annettu lain 541/2023 nojalla.,Finlex,,,,
+98,Laki rataverolain kumoamisesta,999/2018,Kansallinen laki,Voimassa,Eduskunta,1.1.2019,Kumoaa rataverolain (605/2003).,Finlex,Kumoamislaki.,,,
+99,Laki vaarallisten aineiden kuljetuksesta,541/2023,Kansallinen laki,Voimassa,Eduskunta,1.9.2023,Vaarallisten aineiden kuljetus eri liikennemuodoissa.,Finlex,,,"EU-tausta: kuljetettavat painelaitteet 2010/35/EU (Nro 61 ja 70), 3 §. Direktiivi 2008/68/EY (Nro 60): direktiiviviittaus vahvistettu Finlexin tekstistä 1.12.2026 (lisätty oikaisuna).",
+100,Rautatiekuljetuslaki,1119/2000,Kansallinen laki,Voimassa,Eduskunta,1.6.2001,Rautatieyrityksen kuljetussopimukset.,Finlex,,,,
+101,Energiaosajärjestelmää koskevan määräyksen kumoaminen,TRAFICOM/495761/03.04.02.00/2023,Määräys,Voimassa,Traficom,1.1.2025,Kumoaa määräyksen TRAFI/8593/03.04.02.00/2014.,Finlex,Kumoamismääräys.,,,
+102,Henkilöliikenteen palvelujen kysyntä- ja tarjontatiedot ja taksiliikenteen hintatiedot,TRAFICOM/420990/03.04.03.00/2020,Määräys,Voimassa,Traficom,16.11.2021,Tietojen toimittaminen Traficomille.,Finlex,Päivityshanke vireillä.,,,
+103,Kaupunkiraideliikennemääräys,TRAFICOM/837908/03.04.02.00/2025,Määräys,Voimassa,Traficom,7.9.2026,Koskee metro- ja raitioliikennettä sekä metro- ja raitiorataverkon hallintaa.,Finlex,,,,
+104,Oppilaitosten ja näytönvastaanottajien hyväksymisvaatimukset sekä näyttöjen järjestäminen rautatieliikenteessä,TRAFI/442338/03.04.02.00/2016,Määräys,Voimassa,Trafi (nyk. Traficom),1.7.2018,Liikennepalvelulain II osan 8 luvun oppilaitokset ja näytönvastaanottajat.,Finlex,,,,
+105,Parametrit kansallisten määräysten luokitteluun (muut kuin YTE:n mukaiset kalustoyksiköt),TRAFI/67436/03.04.02.00/2015,Määräys,Voimassa,Trafi (nyk. Traficom),1.1.2016,Kansalliset määräykset muille kuin YTE:n mukaisille kalustoyksiköille.,Finlex,,,,
+106,Rautatieyrityksen toimilupa (kumoamismääräys),TRAFICOM/468998/03.04.02.00/2023,Määräys,Voimassa,Traficom,16.9.2024,Kumoaa määräyksen rautatieyrityksen toimiluvan hakemisesta.,Finlex,Kumoaa aiemman toimilupamääräyksen (TRAFICOM/171879/03.04.02.00/2019).,,,
+107,"Tie- ja raitioliikenteen ohjauslaitteiden värit, rakenne ja mitoitus",TRAFICOM/59914/03.04.03.00/2026,Määräys,Voimassa,Traficom,1.10.2026,"Liikenteenohjauslaitteiden värit, rakenne ja mitoitus (tieliikennelaki), myös raitiovaunuliikenne.",Finlex,,,,
+108,Vaarallisten aineiden ADR-ajolupa- ja turvallisuusneuvonantajan koe,TRAFICOM/153236/03.04.03.00/2023,Määräys,Voimassa,Traficom,1.9.2023,Annettu lain 541/2023 nojalla.,Finlex,Kumoutuu 1.1.2027: korvaava määräys TRAFICOM/506773/03.04.03.00/2026 (Nro 139). Muuta Voimassaolo tilaan Kumottu 1.1.2027 alkaen.,,,
+109,Vaarallisten aineiden kuljetus rautatiellä (VAK 2025),TRAFICOM/463179/03.04.02.00/2024,Määräys,Voimassa,Traficom,15.5.2025,"Vaarallisten aineiden rautatiekuljetus, kumoaa VAK 2023.",Finlex,,,,
+110,Yksityisraiteiden hallinta,TRAFICOM/542355/03.04.02.00/2023,Määräys,Voimassa,Traficom,21.5.2024,Ilmoitus yksityisraiteen hallinnasta (raideliikennelaki 29 ja 30 §).,Finlex,,,,
+111,Määräyshankepäätös: Henkilöliikenteen markkinoiden tiedonkeruu,TRAFICOM/285306/03.04.04.00/2025,Määräyshankepäätös,Säädöshanke,Traficom,24.6.2025,"Kysyntä-, tarjonta- ja hintatietoja koskevan määräyksen päivitys.",Traficom (PDF),Vireillä oleva hanke.,,,
+112,Määräyshankepäätös: Vaarallisten aineiden kuljetus rautatiellä,TRAFICOM/399702/03.04.02.00/2026,Määräyshankepäätös,Säädöshanke,Traficom,18.8.2026,RID-muutosten täytäntöönpano.,Traficom (PDF),Vireillä oleva hanke (VAK 2027).,,,
+113,Määräyshankepäätös: liikkuva kalusto,TRAFICOM/518238/03.04.02.00/2023,Määräyshankepäätös,Säädöshanke,Traficom,11.10.2023,YTE-muutokset edellyttävät määräyksen päivittämistä.,Finlex,Vireillä oleva hanke: tarkista tila.,,,
+114,OSJD/GOST-kaluston käyttäminen,534395/03.04.02.01/2024,Ohje,Tarkistettava,Traficom,1.1.2023,OSJD/GOST-kaluston käyttö Suomen sisäisissä kuljetuksissa.,Traficom (PDF),Perustuu määräaikaiseen lakimuutokseen: tarkista voimassaolo.,,,
+115,Ohje rautatiekaluston siirtoluvan hakemiseen,TRAFICOM/10962/03.04.02.01/2025,Ohje,Voimassa,Traficom,12.2.2025,Kaluston siirtolupaprosessi.,Traficom (PDF),,,,
+116,Ohje rautatieliikenteen näytönvastaanottotoiminnasta,TRAFICOM/503002/03.04.02.01/2023,Ohje,Voimassa,Traficom,10.9.2023,Näytönvastaanoton menettelyt ja hyvät käytännöt.,Finlex,,,,
+117,Raideliikenteen kuljettajien terveydentila- ja soveltuvuusvaatimukset,TRAFICOM/81078/03.04.02.01/2019,Ohje,Voimassa,Traficom,27.2.2019,Kuljettajien terveysvaatimukset.,Traficom (PDF),,,,
+118,Raideliikenteen pienimuotoinen kuljettajatoiminta,TRAFI/189329/03.04.02.01/2018,Ohje,Voimassa,Trafi (nyk. Traficom),1.7.2018,Liikennepalvelulain soveltaminen pienimuotoiseen kuljettajatoimintaan.,Traficom (PDF),,,,
+119,Rautateiden liikkuvan kaluston koeajolupaprosessi,TRAFICOM/177128/03.04.02.01/2026,Ohje,Voimassa,Traficom,24.4.2026,Koeajolupa (raideliikennelaki 58 §).,Traficom (PDF),,,,
+120,Vastuuvakuutus rautatieliikenteen harjoittajille,TRAFICOM/274023/03.04.02.01/2019,Ohje,Voimassa,Traficom,20.1.2020,Vastuuvakuutus (raideliikennelaki 182 §).,Traficom (PDF),,,,
+121,Automaattisen ratkaisumenettelyn käyttöönottopäätös (Venäjältä saapuvat tavaravaunut),TRAFICOM/536362/05.02.07.05/2024,Päätös,Voimassa,Traficom,23.9.2024,Tavaravaunujen käyttöönottolupapäätökset.,Traficom (PDF),,,,
+122,"Päätös matkustajamäärän rajoittamisesta, Etelä-Karjala (covid-19)",TRAFICOM/149582/06.04.06.02/2021,Päätös,Päättynyt,Traficom,15.4.2021,Määräaikainen koronarajoituspäätös.,Traficom (säädöshaku),"Määräaikainen, voimassaolo päättynyt päätöksen mukaan.",,,
+123,"Päätös matkustajamäärän rajoittamisesta, Etelä-Savo (covid-19)",TRAFICOM/606951/06.04.06.02/2021,Päätös,Päättynyt,Traficom,19.1.2022,Määräaikainen koronarajoituspäätös.,Traficom (säädöshaku),"Määräaikainen, voimassaolo päättynyt päätöksen mukaan.",,,
+124,"Päätös matkustajamäärän rajoittamisesta, Keski-Pohjanmaa/Soite (covid-19)",TRAFICOM/240278/06.04.06.02/2021,Päätös,Päättynyt,Traficom,25.5.2021,Määräaikainen koronarajoituspäätös.,Traficom (säädöshaku),"Määräaikainen, voimassaolo päättynyt päätöksen mukaan.",,,
+125,"Päätös matkustajamäärän rajoittamisesta, Pirkanmaa (covid-19)",TRAFICOM/105669/06.04.06.02/2021,Päätös,Päättynyt,Traficom,19.3.2021,Määräaikainen koronarajoituspäätös.,Traficom (säädöshaku),"Määräaikainen, voimassaolo päättynyt päätöksen mukaan.",,,
+126,"Päätös matkustajamäärän rajoittamisesta, Päijät-Häme (covid-19)",TRAFICOM/99732/06.04.06.02/2021,Päätös,Päättynyt,Traficom,15.3.2021,Määräaikainen koronarajoituspäätös.,Traficom (säädöshaku),"Määräaikainen, voimassaolo päättynyt päätöksen mukaan.",,,
+127,"Päätös matkustajamäärän rajoittamisesta, Varsinais-Suomi (covid-19)",TRAFICOM/580746/06.04.06.00/2021,Päätös,Päättynyt,Traficom,21.12.2021,Määräaikainen koronarajoituspäätös.,Traficom (säädöshaku),"Määräaikainen, voimassaolo päättynyt päätöksen mukaan.",,,
+128,"Päätös matkustajamäärän rajoittamisesta, Varsinais-Suomi 12.4.2021 (covid-19)",TRAFICOM/111679/06.04.06.02/2021,Päätös,Päättynyt,Traficom,12.4.2021,Määräaikainen koronarajoituspäätös.,Traficom (säädöshaku),"Määräaikainen, voimassaolo päättynyt päätöksen mukaan.",,,
+129,"Rajoittamispäätös, HUS-alue 27.3.–25.4.2021 (covid-19)",TRAFICOM/99802/06.04.06.02/2021,Päätös,Päättynyt,Traficom,27.3.2021,Määräaikainen koronarajoituspäätös.,Traficom (säädöshaku),"Määräaikainen, voimassaolo päättynyt päätöksen mukaan.",,,
+130,"Rajoittamispäätös, Varsinais-Suomi 25.3.–23.4.2021 (covid-19)",TRAFICOM/111679/06.04.06.02/2021,Päätös,Päättynyt,Traficom,25.3.2021,Määräaikainen koronarajoituspäätös.,Traficom (säädöshaku),"Määräaikainen, voimassaolo päättynyt päätöksen mukaan.",,,
+131,Komission suositus matkakupongeista (covid-19),(EU) 2020/648,EU-suositus,Voimassa,Euroopan komissio,13.5.2020,Matkakupongit hinnan palauttamisen vaihtoehtona.,EUR-Lex 32020H0648,"Koronaan liittyvä, todennäköisesti vanhentunut. EUR-Lex tarkistettu 17.11.2026.",,,
+132,Suosituksia liikenteen palveluiden tarjoajille (korona),TRAFICOM/356611/04.04.05.03/2020,Suositus,Voimassa,Traficom,14.8.2020,Terveysturvallisuus liikenteen palveluissa.,Traficom (PDF),"Koronaan liittyvä, todennäköisesti vanhentunut.",,,
+133,Suositus oppilaitoksien ja näytön vastaanottajien hyväksynnästä,2011/766/EU,EU-suositus,Voimassa,Euroopan komissio,29.11.2011,Komission suositus veturinkuljettajien koulutuskeskusten tunnustamisesta. Suositus 2011/766/EU.,EUR-Lex 32011H0766,EUR-Lex tarkistettu 17.11.2026.,,,
+134,TAF/TAP: telematiikkaosajärjestelmän YTE,(EU) 2026/253,EU-asetus,Voimassa,Euroopan komissio,,"Komission täytäntöönpanoasetus (EU) 2026/253, annettu 6.2.2026, rautatiejärjestelmän telematiikkaosajärjestelmää koskevasta YTE:stä.",EUR-Lex 32026R0253,"Korvaa TAF YTE:n (Nro 38) ja TAP YTE:n (Nro 39), jotka kumottiin 1.3.2026. Lisätty 17.11.2026. EUR-Lex tarkistettu 17.11.2026.",,,
+135,TEN-T-asetus,(EU) 2024/1679,EU-asetus,Voimassa,Euroopan parlamentti ja neuvosto,,"Euroopan parlamentin ja neuvoston asetus (EU) 2024/1679, annettu 13.6.2024, Euroopan laajuisen liikenneverkon kehittämisen suuntaviivoista.",EUR-Lex 32024R1679 (konsolidoitu 28.6.2024),"Korvaa asetuksen (EU) N:o 1315/2013 (Nro 77), joka kumottiin 18.7.2024. Lisätty 17.11.2026. EUR-Lex tarkistettu 17.11.2026.",,,
+136,HE raideliikennelain ja liikenteen palveluista annetun lain muuttamisesta (ratakapasiteetti),VN/20647/2026 (LVM030:00/2026),Lausuntopyyntö,Säädöshanke,Liikenne- ja viestintäministeriö,,"Hallituksen esitysluonnos: kumotaan raideliikennelain 17 luvun ratakapasiteettisäännökset ja ratakapasiteetin jakamisesta annettu VNA (EU-asetus 2026/1184 on suoraan sovellettavaa), muutetaan sääntelyelimen valvontatehtäviä, viranomaisjärjestelyjä ja ratakapasiteetin jakoa yksityisraiteilla, täydennetään raideliikenteen varautumisjärjestelyjä ja tehdään teknisiä tarkistuksia.",https://uusi.lausuntopalvelu.fi/fi/proposals/a06d06b4-4f09-445e-bcdb-3f538cebdf97,"Lausuntoaika päättyy 3.2.2027. Havaittu 9.12.2026; sivulla ei ilmoiteta julkaisupäivää eikä voimaantuloa. Hankeikkuna: https://valtioneuvosto.fi/hanke?tunnus=LVM030:00/2026. Kumottavaksi esitettävä VNA on todennäköisesti Nro 10 (1308/2018), vahvistettava esityksestä.",,EU-tausta: asetus (EU) 2026/1184 (Nro 137). Muuttaisi lakeja 1302/2018 (Nro 14) ja 320/2017 (Nro 44).,
+137,Asetus rautateiden ratakapasiteetin käytöstä yhtenäisellä eurooppalaisella rautatiealueella,(EU) 2026/1184,EU-asetus,Voimassa,Euroopan parlamentti ja neuvosto,12.6.2026,"Asetus rautateiden ratakapasiteetin käytöstä yhtenäisellä eurooppalaisella rautatiealueella sekä direktiivin 2012/34/EU muuttamisesta ja asetuksen (EU) N:o 913/2010 kumoamisesta. Annettu 20.5.2026, julkaistu EUVL 10.6.2026.",EUR-Lex 32026R1184,Soveltaminen: toissijaisen lähteen (Lovguiden) mukaan täysimääräisesti aikataulukauden alusta 14.12.2030; tarkista säädöksen soveltamissäännöksestä. Lisätty 9.12.2026 lausuntopyynnön VN/20647/2026 (Nro 136) yhteydessä; puuttui rekisteristä.,,Muuttaa direktiiviä 2012/34/EU (Nro 36). Kansallinen täydentävä sääntely: hanke Nro 136.,
+138,HE ratalain ja liikennejärjestelmästä ja maanteistä annetun lain muuttamisesta (väylälait),"VN/34389/2025 (LVM057:00/2025), HE 317/2026",Hallituksen esitys,Säädöshanke,Liikenne- ja viestintäministeriö,,"Annettu eduskunnalle 5.11.2026. Muuttaa ratalakia (110/2007) ja lakia liikennejärjestelmästä ja maanteistä (503/2005): yksityisraiteita ja tutkimusoikeutta koskeva sääntely, salassa pidettävien infrastruktuuritietojen luovuttaminen sekä TEN-T-hankkeiden kolmansien maiden riskien arviointi (valvoja Traficom). Lakimuutosten on tarkoitus tulla voimaan keväällä 2027.",Valtioneuvosto,Lisätty viikkoseurannassa 12.12.2026. Lausuntokierros oli 23.6.–23.8.2026. Tiedote: https://lvm.fi/-/hallitus-esittaa-muutoksia-vaylalakeihin-liikenneverkon-turvallisuuden-parantamiseksi,,Muuttaisi lakia 110/2007 (Nro 46). EU-tausta: TEN-T-asetus (Nro 135); lähteet eivät mainitse asetuksen numeroa.,
+139,Vaarallisten aineiden ADR-ajolupa- ja turvallisuusneuvonantajan koe (2027),TRAFICOM/506773/03.04.03.00/2026,Määräys,Voimassa,Traficom,1.1.2027,Annettu 1.12.2026 lain 541/2023 nojalla. Kumoaa määräyksen TRAFICOM/153236/03.04.03.00/2023.,Finlex,Lisätty viikkoseurannassa 12.12.2026. Tulee voimaan 1.1.2027.,,,

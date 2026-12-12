@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<title>Sääntelyrekisteri · LegalPulse</title>
+<meta name="description" content="Rautatieliikenteen sääntelyrekisteri: seurattavat säädökset, niiden muutokset ja automaattisen seurannan havainnot.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Sama visuaalinen kieli kuin SecPulsessa: yläpalkki, tilanneluvut, välilehdet, lokit. Data: register.json + runs.json. */
+:root{
+  --bg:#eef1ef; --panel:#fbfcfb; --ink:#14201b; --muted:#5a6a63; --line:#d2dbd6; --soft:#e2e9e5;
+  --accent:#23634c; --accent-ink:#ffffff;
+  --ok:#1e6b45; --warn:#a8790d; --bad:#b5452c; --off:#77818a; --proj:#2f5fb3;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#151716; --panel:#1d201e; --ink:#eaeeec; --muted:#a3ada8; --line:#2e3431; --soft:#262b28;
+  --accent:#6cc3a0; --accent-ink:#0b1712;
+  --ok:#5bc48c; --warn:#e0b24a; --bad:#e47a5f; --off:#93a3ad; --proj:#7ea6ec; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;
+  padding:20px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(22px,3.2vw,30px);font-weight:800}
+h2{font-size:17px;font-weight:700}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.status{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--off);flex:none}
+.dot.live{background:var(--ok)} .dot.warn{background:var(--warn)}
+.fresh{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:13px;border-bottom:1px solid var(--line);padding:0 0 10px}
+.fresh b{font-weight:600}.late{color:var(--warn);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.kpi{background:var(--panel);padding:12px 14px;display:grid;gap:2px}
+.kpi b{font-family:var(--f-display);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{font:inherit;font-weight:600;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);padding:8px 12px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab .n{font-family:var(--f-mono);font-weight:400;font-size:12px;margin-left:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
+.panel>header{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px}
+.controls label{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+select,input[type=search]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+input[type=search]{width:260px;max-width:100%}
+.reset{font:inherit;font-size:12px;background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline;padding:0}
+.log{display:grid}
+.ev{display:grid;grid-template-columns:100px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:none}
+@media (max-width:560px){.ev{grid-template-columns:1fr}}
+.ev .when{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.ev h3{font-family:var(--f-body);font-size:15px;font-weight:600;letter-spacing:0}
+.ev p{margin:4px 0 0;max-width:80ch;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12px}
+.pill{font-size:11px;border-radius:3px;padding:1px 7px;border:1px solid currentColor;white-space:nowrap}
+.s-voimassa{color:var(--ok)} .s-kumottu,.s-paattynyt{color:var(--off)} .s-hanke{color:var(--proj)} .s-tarkistettava{color:var(--warn)}
+.nro{font:inherit;font-family:var(--f-mono);font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:0 6px;color:var(--ink);cursor:pointer}
+.nro:hover{border-color:var(--accent)}
+.empty-state{padding:24px 0;color:var(--muted)}
+.more{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px;padding:6px 12px;cursor:pointer;margin-top:10px}
+/* säädökset */
+.reg{display:grid}
+.reg details{border-top:1px solid var(--line)}
+.reg details:first-child{border-top:none}
+.reg summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:10px 0;cursor:pointer;list-style:none}
+.reg summary::-webkit-details-marker{display:none}
+.reg summary .no{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.reg summary .t{font-weight:600}
+.reg summary .id{display:block;font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:400;overflow-wrap:anywhere}
+.reg summary .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.reg details[open] summary{border-bottom:1px dashed var(--line)}
+.reg details.flash{background:var(--soft)}
+dl.facts{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 16px;margin:12px 0 14px 56px;font-size:13px}
+@media (max-width:640px){dl.facts{grid-template-columns:1fr;margin-left:0}.reg summary{grid-template-columns:36px minmax(0,1fr)}.reg summary .tags{grid-column:2;justify-content:flex-start}}
+dl.facts dt{color:var(--muted)} dl.facts dd{margin:0;overflow-wrap:anywhere}
+.sub{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.sub li{border-left:3px solid var(--accent);padding-left:10px}
+.sub li.auto{border-left-color:var(--line)}
+.sub .d{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:block}
+/* ajot */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;width:100%;min-width:640px}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-weight:500;font-size:12px;color:var(--muted)}
+td.num{font-family:var(--f-mono);text-align:right}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.caveat{font-size:13px;border-left:3px solid var(--warn);padding:8px 12px;background:var(--soft);border-radius:0 4px 4px 0;max-width:90ch;margin:0 0 12px}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">LegalPulse · rautatieliikenteen sääntely</div>
+      <h1>Sääntelyrekisteri</h1>
+    </div>
+    <div class="status" role="status"><span class="dot" id="dot"></span><span id="statusText">Ladataan…</span></div>
+  </header>
+  <div class="fresh" id="fresh"></div>
+
+  <section class="kpis" id="kpis" aria-label="Tilanneluvut"></section>
+
+  <nav class="tabs" role="tablist" aria-label="Näkymät">
+    <button class="tab" role="tab" id="tabbtn-muutokset" data-tab="muutokset" aria-controls="tab-muutokset">Muutokset<span class="n" id="n-muutokset"></span></button>
+    <button class="tab" role="tab" id="tabbtn-saadokset" data-tab="saadokset" aria-controls="tab-saadokset">Säädökset<span class="n" id="n-saadokset"></span></button>
+    <button class="tab" role="tab" id="tabbtn-havainnot" data-tab="havainnot" aria-controls="tab-havainnot">Havainnot<span class="n" id="n-havainnot"></span></button>
+    <button class="tab" role="tab" id="tabbtn-ajot" data-tab="ajot" aria-controls="tab-ajot">Ajot ja lähteet</button>
+  </nav>
+
+  <section class="panel" role="tabpanel" id="tab-muutokset" aria-labelledby="tabbtn-muutokset">
+    <header><h2>Säädösten muutokset</h2><span class="eyebrow" id="logCount"></span></header>
+    <div class="controls">
+      <input type="search" id="qLog" placeholder="Hae muutoksista" aria-label="Hae muutoksista">
+    </div>
+    <div class="log" id="log"></div>
+    <button class="more" id="logMore" hidden>Näytä lisää</button>
+  </section>
+
+  <section class="panel" role="tabpanel" id="tab-saadokset" aria-labelledby="tabbtn-saadokset" hidden>
+    <header><h2>Seurattavat säädökset</h2><span class="eyebrow" id="regCount"></span></header>
+    <div class="controls">
+      <input type="search" id="qReg" placeholder="Hae nimellä, numerolla tai tekstistä" aria-label="Hae säädöksistä">
+      <label>Tyyppi <select id="fType"><option value="">kaikki</option></select></label>
+      <label>Voimassaolo <select id="fStatus"><option value="">kaikki</option></select></label>
+      <label><input type="checkbox" id="fPending"> vain vireillä olevat muutokset</label>
+      <button class="reset" id="regReset">Tyhjennä</button>
+    </div>
+    <div class="reg" id="reg"></div>
+  </section>
+
+  <section class="panel" role="tabpanel" id="tab-havainnot" aria-labelledby="tabbtn-havainnot" hidden>
+    <header><h2>Automaattiset havainnot</h2><span class="eyebrow" id="findCount"></span></header>
+    <p class="caveat">Raspberry Pi -keräimen havainnot avoimista rajapinnoista, tarkistamatta. Hyväksytyt muutokset kirjataan Muutokset-välilehdelle; osa havainnoista on avainsanaosumia, jotka eivät koske rekisteriä.</p>
+    <div class="controls"><input type="search" id="qFind" placeholder="Hae havainnoista" aria-label="Hae havainnoista"></div>
+    <div class="log" id="find"></div>
+    <button class="more" id="findMore" hidden>Näytä lisää</button>
+  </section>
+
+  <section class="panel" role="tabpanel" id="tab-ajot" aria-labelledby="tabbtn-ajot" hidden>
+    <header><h2>Lähteiden tila</h2><span class="eyebrow" id="srcScope"></span></header>
+    <div class="scroll"><table id="srcTable"></table></div>
+    <header style="margin-top:20px"><h2>Ajohistoria</h2><span class="eyebrow">keräys 14 vuorokauden välein</span></header>
+    <div class="scroll"><table id="runTable"></table></div>
+  </section>
+
+  <footer id="foot">Lähteet: Finlex (avoin data), EUR-Lex (CELLAR), valtioneuvoston Hankeikkuna, Traficom. Tiedot ovat julkisista lähteistä; tarkista sitovat tiedot aina alkuperäisestä lähteestä.</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+function el(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs||{})){
+    if(v==null||v===false)continue;
+    if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);
+  }
+  for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k instanceof Node?k:document.createTextNode(String(k)))}
+  return e;
+}
+const safeUrl=u=>typeof u==="string"&&/^https?:\/\/[^\s<>"']+$/i.test(u.trim())?u.trim():null;
+const link=(u,t)=>{const s=safeUrl(u);return s?el("a",{href:s,target:"_blank",rel:"noopener noreferrer"},t||s):null};
+const fiDate=s=>{const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec((s||"").trim());return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+const fmt=d=>d?`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`:"–";
+const fmtIso=s=>{const d=s?new Date(s):null;return d&&!isNaN(d)?`${fmt(d)} klo ${String(d.getHours()).padStart(2,"0")}.${String(d.getMinutes()).padStart(2,"0")}`:"–"};
+const norm=s=>(s||"").toLocaleLowerCase("fi");
+const statusClass=s=>{const v=norm(s);return v==="voimassa"?"s-voimassa":v==="kumottu"?"s-kumottu":v==="päättynyt"?"s-paattynyt":v==="säädöshanke"?"s-hanke":"s-tarkistettava"};
+/* "38, 39, 134" ja "1–9, 12–14" -> numerot */
+function nros(s){
+  const out=new Set();
+  for(const part of String(s||"").split(/[,;]/)){
+    const m=/^\s*(\d+)\s*[–-]\s*(\d+)\s*$/.exec(part);
+    if(m){for(let i=+m[1];i<=+m[2]&&i-+m[1]<300;i++)out.add(String(i))}
+    else{const n=/\d+/.exec(part);if(n)out.add(n[0])}
+  }
+  return [...out];
+}
+
+let REG=[],LOG=[],RUNS=[],FINDS=[],regGen=null,runsGen=null;
+const byNro=new Map(),logByNro=new Map(),findByNro=new Map(),loggedKeys=new Set();
+const PAGE=30;let logLimit=PAGE,findLimit=PAGE;
+
+/* ---- välilehdet ---- */
+const TABS=["muutokset","saadokset","havainnot","ajot"];
+function showTab(t){
+  TABS.forEach(k=>{const on=k===t;$("tab-"+k).hidden=!on;const b=$("tabbtn-"+k);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1});
+}
+function goTab(t){if(location.hash.slice(1)!==t)history.replaceState(null,"","#"+t);showTab(t)}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.includes(h))showTab(h)});
+document.querySelectorAll(".tab").forEach(b=>{
+  b.addEventListener("click",()=>goTab(b.dataset.tab));
+  b.addEventListener("keydown",e=>{const i=TABS.indexOf(b.dataset.tab);let n=null;
+    if(e.key==="ArrowRight")n=(i+1)%TABS.length;else if(e.key==="ArrowLeft")n=(i+TABS.length-1)%TABS.length;
+    if(n!=null){e.preventDefault();goTab(TABS[n]);$("tabbtn-"+TABS[n]).focus()}});
+});
+function openNro(n){
+  goTab("saadokset");
+  $("qReg").value="";$("fType").value="";$("fStatus").value="";$("fPending").checked=false;renderReg();
+  const d=document.getElementById("nro-"+n);if(!d)return;
+  d.open=true;d.classList.add("flash");d.scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(()=>d.classList.remove("flash"),1800);
+}
+const nroButtons=s=>nros(s).map(n=>byNro.has(n)?el("button",{class:"nro",type:"button",title:byNro.get(n).nimi,onclick:()=>openNro(n)},"Nro "+n):el("span",{class:"mono muted"},"Nro "+n));
+
+/* ---- yläosa ---- */
+function setStatus(kind,text){$("dot").className="dot "+kind;$("statusText").textContent=text}
+function renderTop(){
+  const last=RUNS[0],fresh=$("fresh");fresh.replaceChildren();
+  if(last){
+    const late=Date.now()-Date.parse(last.run)>15*864e5;
+    fresh.append(el("span",{},"Viimeisin keräys: ",el("b",{},fmtIso(last.run)),` (${last.kind}, ${last.status})`,late?el("span",{class:"late"}," · keräys myöhässä"):null));
+  }else fresh.append(el("span",{class:"muted"},"Keräimen ajotietoja ei vielä ole."));
+  if(regGen)fresh.append(el("span",{},"Rekisteri päivitetty: ",el("b",{},fmtIso(regGen))));
+  const now=Date.now(),d90=now-90*864e5;
+  const cnt=f=>REG.filter(f).length;
+  const k=[
+    [REG.length,"säädöstä ja hanketta seurannassa"],
+    [cnt(r=>norm(r.voimassaolo)==="voimassa"),"voimassa"],
+    [cnt(r=>norm(r.voimassaolo)==="säädöshanke"),"säädöshanketta"],
+    [cnt(r=>(r.vireilla||"").trim()),"vireillä olevia muutoksia"],
+    [LOG.filter(e=>{const d=fiDate(e.havaittu);return d&&d.getTime()>=d90}).length,"muutosta 90 päivässä"],
+  ];
+  $("kpis").replaceChildren(...k.map(([n,t])=>el("div",{class:"kpi"},el("b",{},n),el("span",{},t))));
+  $("n-muutokset").textContent=LOG.length;$("n-saadokset").textContent=REG.length;$("n-havainnot").textContent=FINDS.length;
+}
+
+/* ---- muutokset ---- */
+function renderLog(){
+  const q=norm($("qLog").value.trim());
+  const list=LOG.map((e,i)=>({e,i,d:fiDate(e.havaittu)}))
+    .filter(({e})=>!q||norm([e.saados,e.kuvaus,e.nrot,e.voimaantulo].join(" ")).includes(q))
+    .sort((a,b)=>((b.d?b.d.getTime():0)-(a.d?a.d.getTime():0))||b.i-a.i);
+  $("logCount").textContent=`${list.length} / ${LOG.length} muutosta`;
+  const box=$("log");box.replaceChildren();
+  if(!list.length)box.append(el("div",{class:"empty-state"},"Ei muutoksia hakuehdoilla."));
+  list.slice(0,logLimit).forEach(({e,d})=>box.append(el("article",{class:"ev"},
+    el("div",{class:"when"},fmt(d)),
+    el("div",{},el("h3",{},e.saados),el("p",{},e.kuvaus),
+      el("div",{class:"meta"},...nroButtons(e.nrot),e.voimaantulo?el("span",{class:"pill s-voimassa"},"Voimaan: "+e.voimaantulo):null,link(e.lahde,"Lähde"))))));
+  $("logMore").hidden=list.length<=logLimit;
+}
+
+/* ---- säädökset ---- */
+function fillSelect(id,values){
+  const s=$(id),cur=s.value;s.replaceChildren(el("option",{value:""},"kaikki"),...values.map(v=>el("option",{value:v},v)));s.value=values.includes(cur)?cur:"";
+}
+function fact(label,value){return value?[el("dt",{},label),el("dd",{},value)]:[]}
+function renderReg(){
+  const q=norm($("qReg").value.trim()),ft=$("fType").value,fs=$("fStatus").value,fp=$("fPending").checked;
+  const list=REG.filter(r=>(!ft||r.tyyppi===ft)&&(!fs||r.voimassaolo===fs)&&(!fp||(r.vireilla||"").trim())&&
+    (!q||norm(Object.values(r).join(" ")).includes(q)));
+  $("regCount").textContent=`${list.length} / ${REG.length}`;
+  const box=$("reg");box.replaceChildren();
+  if(!list.length)box.append(el("div",{class:"empty-state"},"Ei säädöksiä hakuehdoilla."));
+  for(const r of list){
+    const changes=logByNro.get(r.nro)||[],finds=findByNro.get(r.nro)||[];
+    const body=[el("dl",{class:"facts"},
+      ...fact("Antaja",r.antaja),...fact("Voimaantulo / pvm",r.voimaantulo),...fact("Kuvaus",r.kuvaus),
+      ...fact("Huomio",r.huomio),...fact("Vireillä olevat muutokset",r.vireilla),
+      ...fact("Kansallinen täytäntöönpano / EU-tausta",r.tausta),...fact("Direktiivin asema",r.direktiivi),
+      ...fact("Lähde",link(r.url,r.linkki||r.url)||r.linkki),
+      ...(changes.length?[el("dt",{},"Muutokset"),el("dd",{},el("ul",{class:"sub"},...changes.map(e=>el("li",{},el("span",{class:"d"},e.havaittu),e.saados,". ",e.kuvaus," ",link(e.lahde,"Lähde")))))]:[]),
+      ...(finds.length?[el("dt",{},"Automaattiset havainnot"),el("dd",{},el("ul",{class:"sub"},...finds.slice(0,10).map(f=>el("li",{class:"auto"},el("span",{class:"d"},fmtIso(f.detected_at)),f.title," ",link(f.url,"Lähde")))))]:[])
+    )];
+    box.append(el("details",{id:"nro-"+r.nro},
+      el("summary",{},el("span",{class:"no"},r.nro),el("span",{class:"t"},r.nimi,el("span",{class:"id"},r.numero||"")),
+        el("span",{class:"tags"},el("span",{class:"pill muted"},r.tyyppi||"–"),el("span",{class:"pill "+statusClass(r.voimassaolo)},r.voimassaolo||"–"),
+          (r.vireilla||"").trim()?el("span",{class:"pill s-tarkistettava"},"muutos vireillä"):null,changes.length?el("span",{class:"pill s-hanke"},changes.length+" muutosta"):null)),
+      ...body));
+  }
+}
+
+/* ---- havainnot ---- */
+const SRC={finlex_statutes:"Finlex",finlex_regulations:"Finlex määräykset",eurlex:"EUR-Lex",hankeikkuna:"Hankeikkuna",traficom_rss:"Traficom",page_watch:"Sivuvahti"};
+function renderFind(){
+  const q=norm($("qFind").value.trim());
+  const list=FINDS.filter(f=>!q||norm([f.title,f.description,(f.register_rows||[]).join(" ")].join(" ")).includes(q));
+  $("findCount").textContent=`${list.length} / ${FINDS.length} havaintoa`;
+  const box=$("find");box.replaceChildren();
+  if(!list.length)box.append(el("div",{class:"empty-state"},FINDS.length?"Ei havaintoja hakuehdoilla.":"Ei havaintoja vielä."));
+  list.slice(0,findLimit).forEach(f=>box.append(el("article",{class:"ev"},
+    el("div",{class:"when"},fmtIso(f.detected_at).replace(" klo "," ")),
+    el("div",{},el("h3",{},f.title),f.description?el("p",{},f.description):null,
+      el("div",{class:"meta"},el("span",{class:"pill muted"},SRC[f.source]||f.source),f.kind?el("span",{class:"pill muted"},f.kind):null,
+        ...nroButtons((f.register_rows||[]).join(",")),f.effective?el("span",{class:"pill s-voimassa"},"Voimaan: "+f.effective):null,
+        loggedKeys.has(f.key)?el("span",{class:"pill s-voimassa"},"kirjattu muutoslokiin"):null,link(f.url,"Lähde"))))));
+  $("findMore").hidden=list.length<=findLimit;
+}
+
+/* ---- ajot ja lähteet ---- */
+function renderRuns(){
+  const latest=new Map();
+  for(const r of RUNS)for(const s of r.sources||[])if(!latest.has(s.name))latest.set(s.name,{...s,run:r.run});
+  $("srcScope").textContent=RUNS.length?"kunkin lähteen viimeisin ajo":"";
+  const st=$("srcTable");st.replaceChildren();
+  if(latest.size){
+    st.append(el("thead",{},el("tr",{},...["Lähde","Tila","Ajo","Jakso alkaen","Tarkistettu","Osumia","Uusia","Huomiot"].map(h=>el("th",{scope:"col"},h)))));
+    st.append(el("tbody",{},...[...latest.values()].map(s=>el("tr",{},el("td",{},s.label||s.name),
+      el("td",{},s.ok?el("span",{class:"ok"},"OK"):el("span",{class:"bad"},"Virhe")),el("td",{class:"mono"},fmtIso(s.run)),
+      el("td",{class:"mono"},(s.since||"").slice(0,10)),el("td",{class:"num"},s.checked??""),el("td",{class:"num"},s.found??""),el("td",{class:"num"},s.new??""),
+      el("td",{},[s.error,...(s.notes||[])].filter(Boolean).join("; "))))));
+  }else st.append(el("tbody",{},el("tr",{},el("td",{class:"muted"},"Ei ajotietoja vielä."))));
+  const rt=$("runTable");rt.replaceChildren();
+  if(RUNS.length){
+    rt.append(el("thead",{},el("tr",{},...["Ajo","Tyyppi","Tila","Jakso alkaen","Havaintoja","Huomiot"].map(h=>el("th",{scope:"col"},h)))));
+    rt.append(el("tbody",{},...RUNS.map(r=>el("tr",{},el("td",{class:"mono"},fmtIso(r.run)),el("td",{},r.kind),
+      el("td",{},r.status==="ok"?el("span",{class:"ok"},"ok"):el("span",{class:"bad"},r.status)),
+      el("td",{class:"mono"},(r.period_start||"").slice(0,10)||"–"),el("td",{class:"num"},r.findings),el("td",{},r.notes||"")))));
+  }
+}
+
+function index(){
+  byNro.clear();logByNro.clear();findByNro.clear();loggedKeys.clear();
+  REG.forEach(r=>byNro.set(r.nro,r));
+  LOG.forEach(e=>{nros(e.nrot).forEach(n=>{if(!logByNro.has(n))logByNro.set(n,[]);logByNro.get(n).push(e)});if(e.havainto)loggedKeys.add(e.havainto)});
+  for(const list of logByNro.values())list.sort((a,b)=>((fiDate(b.havaittu)||0)-(fiDate(a.havaittu)||0)));
+  FINDS.forEach(f=>(f.register_rows||[]).forEach(n=>{if(!findByNro.has(n))findByNro.set(n,[]);findByNro.get(n).push(f)}));
+  const uniq=k=>[...new Set(REG.map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fi"));
+  fillSelect("fType",uniq("tyyppi"));fillSelect("fStatus",uniq("voimassaolo"));
+}
+function render(){renderTop();renderLog();renderReg();renderFind();renderRuns()}
+
+$("qLog").addEventListener("input",()=>{logLimit=PAGE;renderLog()});
+$("logMore").addEventListener("click",()=>{logLimit+=PAGE;renderLog()});
+$("qFind").addEventListener("input",()=>{findLimit=PAGE;renderFind()});
+$("findMore").addEventListener("click",()=>{findLimit+=PAGE;renderFind()});
+["qReg","fType","fStatus","fPending"].forEach(id=>$(id).addEventListener(id==="qReg"?"input":"change",renderReg));
+$("regReset").addEventListener("click",()=>{$("qReg").value="";$("fType").value="";$("fStatus").value="";$("fPending").checked=false;renderReg()});
+
+/* ---- data: register.json (tekoälyvaihe) ja runs.json (Raspberry Pi) ---- */
+const REFRESH_MS=10*60*1000;let loadedOnce=false;
+async function getJson(name){const r=await fetch(name+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(name+": HTTP "+r.status);return r.json()}
+async function load(){
+  const [reg,runs]=await Promise.allSettled([getJson("register.json"),getJson("runs.json")]);
+  if(reg.status==="fulfilled"){const d=reg.value;REG=Array.isArray(d.register)?d.register:[];LOG=Array.isArray(d.changelog)?d.changelog:[];regGen=d.generatedAt||null}
+  if(runs.status==="fulfilled"){const d=runs.value;RUNS=Array.isArray(d.runs)?d.runs:[];FINDS=Array.isArray(d.findings)?d.findings:[];runsGen=d.generatedAt||null}
+  if(reg.status==="rejected"&&!loadedOnce){setStatus("warn","Tietoja ei voitu ladata. Lataa sivu myöhemmin uudelleen.");return}
+  loadedOnce=true;index();render();
+  const failed=[reg,runs].some(x=>x.status==="rejected");
+  setStatus(failed?"warn":"live",failed?"Osa tiedoista ei latautunut. Näytetyt tiedot voivat olla vanhoja.":`${REG.length} säädöstä · ${LOG.length} muutosta`);
+}
+{const t=location.hash.slice(1);showTab(TABS.includes(t)?t:"muutokset")}
+load();
+setInterval(load,REFRESH_MS);
+})();
+</script>
+</body>
+</html>
