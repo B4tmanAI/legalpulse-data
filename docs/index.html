@@ -198,7 +198,7 @@ footer{font-size:12px;color:var(--muted)}
       <div class="panel picture">
         <div class="eyebrow" id="pictureLabel">Tilanne</div>
         <h2 id="pictureTitle">Ladataan…</h2>
-        <p id="pictureText" class="muted">Rekisteri ja keräimen ajotiedot haetaan tietokannasta. Jos mitään ei näy, tiedot eivät vielä ole saatavilla.</p>
+        <p id="pictureText" class="muted">Rekisteri ja seurannan päivitystiedot haetaan. Jos mitään ei näy, tiedot eivät vielä ole saatavilla.</p>
         <p id="pictureLate" class="late" hidden></p>
       </div>
       <div class="kpis" id="kpis" aria-live="polite"></div>
@@ -250,7 +250,7 @@ footer{font-size:12px;color:var(--muted)}
   <div class="tabpanel" id="tab-havainnot" role="tabpanel" aria-labelledby="tabbtn-havainnot" hidden>
     <section class="panel" aria-label="Automaattiset havainnot">
       <header><h2>Automaattiset havainnot</h2><span class="eyebrow" id="findCount"></span></header>
-      <p class="caveat">Raspberry Pi -keräimen havainnot avoimista rajapinnoista, tarkistamatta. Hyväksytyt muutokset kirjataan Muutokset-välilehdelle; osa havainnoista on avainsanaosumia, jotka eivät koske rekisteriä.</p>
+      <p class="caveat">Automaattisen seurannan havainnot julkisista lähteistä, tarkistamatta. Hyväksytyt muutokset kirjataan Muutokset-välilehdelle; osa havainnoista on avainsanaosumia, jotka eivät koske rekisteriä.</p>
       <div class="controls" style="margin-bottom:6px"><input type="search" id="qFind" placeholder="Hae havainnoista" aria-label="Hae havainnoista"></div>
       <div class="log" id="find"></div>
       <button class="more" id="findMore" type="button" hidden>Näytä lisää</button>
@@ -258,29 +258,30 @@ footer{font-size:12px;color:var(--muted)}
   </div>
 
   <div class="tabpanel" id="tab-lahteet" role="tabpanel" aria-labelledby="tabbtn-lahteet" hidden>
-    <section class="panel" aria-label="Tietolähteet ja menetelmät">
-      <header><h2>Tietolähteet ja menetelmät</h2><span class="eyebrow">Avoimet rajapinnat ja seuranta</span></header>
-      <p style="margin-top:0;max-width:80ch">Raspberry Pi -keräin tarkistaa rautatieliikenteen sääntelyyn liittyvät avoimet rajapinnat ja verkkosivut kerran viikossa maanantaisin klo 06.30. Jos uusia havaintoja löytyy, tekoälyvaihe päivittää rekisterin ja muutoslokin klo 07.30.</p>
+    <section class="panel" aria-label="Tietolähteet">
+      <header><h2>Tietolähteet</h2><span class="eyebrow">Viralliset julkiset lähteet</span></header>
+      <p style="margin-top:0;max-width:80ch">Sääntelyrekisteriä päivitetään viikoittain seuraamalla rautatieliikenteen sääntelyyn liittyviä virallisia julkisia tietolähteitä. Rekisteri sisältää vain valitut säädökset ja niiden perustiedot.</p>
       <ul class="src-links">
-        <li><a href="https://data.finlex.fi/" target="_blank" rel="noopener noreferrer">Finlex (avoin data)</a> — kansalliset säädökset, ajantasainen lainsäädäntö ja Traficomin määräykset</li>
-        <li><a href="https://eur-lex.europa.eu/" target="_blank" rel="noopener noreferrer">EUR-Lex (CELLAR SPARQL)</a> — EU-asetukset, direktiivit ja niihin kohdistuvat muutokset</li>
-        <li><a href="https://valtioneuvosto.fi/hankkeet" target="_blank" rel="noopener noreferrer">Valtioneuvoston Hankeikkuna</a> — käynnissä olevat säädöshankkeet ja lausuntopyynnöt</li>
-        <li><a href="https://www.traficom.fi/" target="_blank" rel="noopener noreferrer">Traficom</a> — rautatieliikenteen tiedotteet ja määräykset (RSS)</li>
+        <li><a href="https://www.finlex.fi/" target="_blank" rel="noopener noreferrer">Finlex</a> (<a href="https://data.finlex.fi/" target="_blank" rel="noopener noreferrer">Finlexin avoin data</a>, oikeusministeriö, CC BY 4.0) — kansalliset säädökset, ajantasainen lainsäädäntö ja Traficomin määräykset</li>
+        <li><a href="https://eur-lex.europa.eu/" target="_blank" rel="noopener noreferrer">EUR-Lex</a> (© Euroopan unioni, Euroopan unionin julkaisutoimisto, CC BY 4.0) — EU-asetukset, direktiivit ja niihin kohdistuvat muutokset</li>
+        <li><a href="https://valtioneuvosto.fi/hankkeet" target="_blank" rel="noopener noreferrer">Valtioneuvoston Hankeikkuna</a> (valtioneuvoston kanslia / LVM, CC BY 4.0) — käynnissä olevat säädöshankkeet</li>
+        <li><a href="https://www.traficom.fi/" target="_blank" rel="noopener noreferrer">Liikenne- ja viestintävirasto Traficom</a> — rautatieliikenteen määräykset ja tiedotteet</li>
         <li><a href="https://www.era.europa.eu/" target="_blank" rel="noopener noreferrer">Euroopan unionin rautatievirasto (ERA)</a> — yhteentoimivuuden tekniset eritelmät (YTE/TSI)</li>
+        <li><a href="https://www.lausuntopalvelu.fi/" target="_blank" rel="noopener noreferrer">Lausuntopalvelu.fi</a> ja <a href="https://otif.org/" target="_blank" rel="noopener noreferrer">OTIF</a> — yksittäisten rekisterimerkintöjen viitelähteinä (lausuntopyynnöt ja kansainväliset rautatiesopimukset)</li>
       </ul>
-      <p class="caveat" style="margin:0">Rekisteri sisältää vain valitut rautatieliikenteen säädökset ja niiden faktatiedot. Tarkista sitova säädösteksti ja voimassaolo aina alkuperäisestä virallisesta lähteestä.</p>
+      <p class="caveat" style="margin:0">Rekisteri on epävirallinen koostetieto julkisista viranomaislähteistä. Tarkista sitova säädösteksti, ajantasaisuus ja voimassaolo aina alkuperäisestä virallisesta lähteestä.</p>
     </section>
     <section class="panel" aria-label="Lähteiden tila">
       <header><h2>Lähteiden tila</h2><span class="eyebrow" id="srcScope"></span></header>
       <div class="scroll"><table id="srcTable"></table></div>
     </section>
     <section class="panel" aria-label="Päivityshistoria">
-      <header><h2>Päivityshistoria</h2><span class="eyebrow">keräys kerran viikossa maanantaisin</span></header>
+      <header><h2>Päivityshistoria</h2><span class="eyebrow">viikoittainen seuranta</span></header>
       <div class="scroll"><table id="runTable"></table></div>
     </section>
   </div>
 
-  <footer id="foot">Lähteet: Finlex (avoin data), EUR-Lex (CELLAR), valtioneuvoston Hankeikkuna, Traficom. Tiedot ovat julkisista lähteistä; tarkista sitovat tiedot aina alkuperäisestä lähteestä.</footer>
+  <footer id="foot">Lähteet: Finlex (oikeusministeriö), EUR-Lex (© Euroopan unioni), valtioneuvoston Hankeikkuna, Traficom, ERA. Tiedot ovat julkisista lähteistä; tarkista sitovat tiedot aina alkuperäisestä lähteestä.</footer>
 </div>
 
 <script>
@@ -370,11 +371,11 @@ function renderSummary(){
   if(last){
     $("pictureLabel").textContent=runLate()?"Tilanne · keräys myöhässä":"Tilanne";
     $("pictureTitle").textContent=`Viimeisin keräys ${fmt(isoDate(last.run))}`;
-    $("pictureText").textContent=`${REG.length} säädöstä ja hanketta seurannassa. Keräin tarkistaa Finlexin, EUR-Lexin, Hankeikkunan ja Traficomin kerran viikossa maanantaisin. Viimeisin ajo (${last.kind}) päättyi tilaan ${last.status}: ${last.findings||0} uutta havaintoa.`+(regGen?` Rekisteri päivitetty ${fmtIso(regGen)}.`:"");
+    $("pictureText").textContent=`${REG.length} säädöstä ja hanketta seurannassa. Seuranta tarkistaa viralliset lähteet (Finlex, EUR-Lex, Hankeikkuna, Traficom, ERA) viikoittain. Viimeisin tarkistus (${last.kind}) päättyi tilaan ${last.status}: ${last.findings||0} uutta havaintoa.`+(regGen?` Rekisteri päivitetty ${fmtIso(regGen)}.`:"");
   }else{
     $("pictureLabel").textContent="Tilanne";
     $("pictureTitle").textContent=REG.length?`${REG.length} säädöstä seurannassa`:"Ei dataa";
-    $("pictureText").textContent="Keräimen ajotietoja ei vielä ole."+(regGen?` Rekisteri päivitetty ${fmtIso(regGen)}.`:"");
+    $("pictureText").textContent="Seurannan päivitystietoja ei vielä ole."+(regGen?` Rekisteri päivitetty ${fmtIso(regGen)}.`:"");
   }
   $("pictureText").className="";
   const lt=$("pictureLate");lt.hidden=!runLate();lt.textContent=runLate()?"Keräys on myöhässä: edellisestä ajosta on yli 8 vuorokautta.":"";
@@ -471,7 +472,7 @@ function renderFind(){
   const list=FINDS.filter(f=>!q||norm([f.title,f.description,(f.register_rows||[]).join(" ")].join(" ")).includes(q));
   $("findCount").textContent=`${list.length} / ${FINDS.length} havaintoa`;
   const box=$("find");box.replaceChildren();
-  if(!list.length)box.append(el("div",{class:"empty-state"},FINDS.length?"Ei havaintoja hakuehdoilla.":"Ei havaintoja vielä. Keräin lisää ne tänne ajojen yhteydessä."));
+  if(!list.length)box.append(el("div",{class:"empty-state"},FINDS.length?"Ei havaintoja hakuehdoilla.":"Ei havaintoja vielä. Seuranta lisää uudet havainnot tänne päivitysten yhteydessä."));
   list.slice(0,findLimit).forEach(f=>{const d=isoDate(f.detected_at);box.append(el("article",{class:"ev"},
     el("div",{class:"when"},el("span",{},fmt(d)),d?el("span",{},`klo ${pad(d.getHours())}.${pad(d.getMinutes())}`):null),
     el("div",{class:"cat",style:`--c:${loggedKeys.has(f.key)?"var(--ok)":"var(--off)"}`},el("h3",{},f.title),
@@ -519,9 +520,12 @@ function index(){
 function render(){
   renderStatus();renderSummary();renderLog();renderReg();renderFind();renderRuns();
   if(loadedOnce){$("n-muutokset").textContent=LOG.length;$("n-saadokset").textContent=REG.length;$("n-havainnot").textContent=FINDS.length||""}
-  $("foot").textContent="Lähteet: Finlex (avoin data), EUR-Lex (CELLAR), valtioneuvoston Hankeikkuna, Traficom."+
+  $("foot").replaceChildren(
+    "Lähteet: Finlex (oikeusministeriö), EUR-Lex (© Euroopan unioni), valtioneuvoston Hankeikkuna, Traficom, ERA."+
     (loadedOnce?` ${REG.length} säädöstä, ${LOG.length} muutosta.`:"")+(regGen?` Rekisteri päivitetty ${fmtIso(regGen)}.`:"")+
-    " Tiedot ovat julkisista lähteistä; tarkista sitovat tiedot aina alkuperäisestä lähteestä.";
+    " Tiedot ovat julkisista lähteistä; tarkista sitovat tiedot aina alkuperäisestä lähteestä. ",
+    el("button",{class:"reset",type:"button",onclick:()=>goTab("lahteet")},"Lisätiedot lähteistä →")
+  );
 }
 
 let tq;
@@ -548,7 +552,7 @@ mqDark.addEventListener("change",paintThemeBtn);paintThemeBtn();
 render();
 {let t=normTab(location.hash.slice(1));if(!TABS.includes(t)){t="yleiskuva";try{const v=normTab(localStorage.getItem("lp-tab"));if(TABS.includes(v))t=v}catch(e){}}showTab(t)}
 
-/* ---- data: register.json (tekoälyvaihe) ja runs.json (Raspberry Pi) ---- */
+/* ---- data: register.json ja runs.json ---- */
 const REFRESH_MS=10*60*1000;
 async function getJson(name){const r=await fetch(name+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(name+": HTTP "+r.status);return r.json()}
 async function load(){

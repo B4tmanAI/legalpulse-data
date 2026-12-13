@@ -1,19 +1,29 @@
 # LegalPulse-data
 
-Rautatieliikenteen sääntelyrekisteri ja sen muutokset. Raspberry Pi hakee lainsäädännön muutokset
-avoimista rajapinnoista (Finlex, EUR-Lex/CELLAR, Hankeikkuna, Traficom) ja julkaisee ne tähän repoon.
-Rekisteri ja muutosloki päivitetään automaattisesti Raspberry Pi:llä Claude Code -ajolla (`claude -p`)
-maanantaisin keräimen jälkeen. Git-historia on muutoshistoria.
+Rautatieliikenteen sääntelyrekisteri ja sen muutokset. Rekisteriä päivitetään viikoittain
+seuraamalla rautatieliikenteen sääntelyyn liittyviä virallisia julkisia tietolähteitä.
+Git-historia toimii muutoshistoriana.
 
 Sivu: GitHub Pages (kansio `docs/`).
 
-| Polku | Kirjoittaja | Sisältö |
-|---|---|---|
-| `register/rekisteri.csv` | tekoälyvaihe | Seurattavat säädökset |
-| `register/muutosloki.csv` | tekoälyvaihe | Säädösten muutokset |
-| `processed/ledger.jsonl` | tekoälyvaihe | Käsitellyt havainnot |
-| `docs/index.html`, `docs/register.json` | tekoälyvaihe | Sivu ja sen rekisteridata |
-| `runs/YYYY/<ajo>.json` ja `.md` | Pi | Ajon lähteet, tarkastelujaksot, virheet ja uudet havainnot |
-| `docs/runs.json` | Pi | Sivun ajodata |
+## Tietolähteet
 
-Tiedot ovat julkisista lähteistä. Tarkista sitovat tiedot aina alkuperäisestä lähteestä.
+- **Finlex** (oikeusministeriö / Finlexin avoin data, CC BY 4.0) — kansalliset säädökset, ajantasainen lainsäädäntö ja Traficomin määräykset
+- **EUR-Lex** (© Euroopan unioni, Euroopan unionin julkaisutoimisto, CC BY 4.0) — EU-asetukset, direktiivit ja niihin kohdistuvat muutokset
+- **Valtioneuvoston Hankeikkuna** (valtioneuvoston kanslia / LVM, CC BY 4.0) — käynnissä olevat säädöshankkeet
+- **Liikenne- ja viestintävirasto Traficom** — rautatieliikenteen määräykset ja tiedotteet
+- **Euroopan unionin rautatievirasto (ERA)** — yhteentoimivuuden tekniset eritelmät (YTE/TSI)
+- **Lausuntopalvelu.fi** ja **OTIF** — yksittäisten rekisterimerkintöjen viitelähteinä
+
+## Tiedostot
+
+| Polku | Sisältö |
+|---|---|
+| `register/rekisteri.csv` | Seurattavat säädökset |
+| `register/muutosloki.csv` | Säädösten muutokset |
+| `processed/ledger.jsonl` | Käsitellyt havainnot |
+| `docs/index.html`, `docs/register.json` | Julkinen sivu ja sen rekisteridata |
+| `runs/YYYY/<ajo>.json` ja `.md` | Seuranta-ajon lähteet, tarkastelujaksot, virheet ja uudet havainnot |
+| `docs/runs.json` | Sivun päivitys- ja havaintodata |
+
+Tiedot ovat epävirallisia koosteita julkisista viranomaislähteistä. Tarkista sitova säädösteksti, ajantasaisuus ja voimassaolo aina alkuperäisestä virallisesta lähteestä.
