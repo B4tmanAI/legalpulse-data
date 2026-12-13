@@ -71,7 +71,7 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-
 .summary{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
 @media (max-width:820px){.summary{grid-template-columns:1fr}}
 .picture h2{margin-top:4px}
-.picture p{margin:8px 0 0;max-width:68ch;font-size:15px}
+.picture p{margin:8px 0 0;font-size:15px}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .kpi{background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius);padding:14px 16px;display:grid;gap:2px;align-content:start}
 .kpi b{font-size:28px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.1;letter-spacing:-.02em}
@@ -126,7 +126,7 @@ input[type=checkbox]{accent-color:var(--accent)}
 @media (max-width:560px){.ev{grid-template-columns:1fr}}
 .ev .when{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:grid;gap:2px;align-content:start}
 .ev h3{font-family:var(--f-body);font-size:15px;font-weight:600;letter-spacing:-.005em}
-.ev p{margin:6px 0 0;max-width:75ch;overflow-wrap:anywhere}
+.ev p{margin:6px 0 0;overflow-wrap:anywhere}
 .cat{border-left:2px solid var(--c,var(--accent));padding-left:14px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:6px;font-size:12px}
 .pill{font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;white-space:nowrap;background:color-mix(in srgb,currentColor 14%,transparent)}
@@ -166,7 +166,7 @@ thead th{font-family:var(--f-mono);font-weight:500;color:var(--muted)}
 tbody th{font-weight:500;white-space:nowrap}
 td.num{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
 .ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
-.caveat{font-size:13px;border-left:3px solid var(--warn);padding:8px 12px;background:var(--soft);border-radius:0 6px 6px 0;max-width:80ch;margin:0 0 14px}
+.caveat{font-size:13px;border-left:3px solid var(--warn);padding:8px 12px;background:var(--soft);border-radius:0 6px 6px 0;margin:0 0 14px}
 .src-links{padding-left:18px;margin:8px 0 14px}
 .src-links li{margin:3px 0}
 footer{font-size:12px;color:var(--muted)}
@@ -260,7 +260,7 @@ footer{font-size:12px;color:var(--muted)}
   <div class="tabpanel" id="tab-lahteet" role="tabpanel" aria-labelledby="tabbtn-lahteet" hidden>
     <section class="panel" aria-label="Tietolähteet">
       <header><h2>Tietolähteet</h2><span class="eyebrow">Viralliset julkiset lähteet</span></header>
-      <p style="margin-top:0;max-width:80ch">Sääntelyrekisteriä päivitetään viikoittain seuraamalla rautatieliikenteen sääntelyyn liittyviä virallisia julkisia tietolähteitä. Rekisteri sisältää vain valitut säädökset ja niiden perustiedot.</p>
+      <p style="margin-top:0">Sääntelyrekisteriä päivitetään viikoittain seuraamalla rautatieliikenteen sääntelyyn liittyviä virallisia julkisia tietolähteitä. Rekisteri sisältää vain valitut säädökset ja niiden perustiedot.</p>
       <ul class="src-links">
         <li><a href="https://www.finlex.fi/" target="_blank" rel="noopener noreferrer">Finlex</a> (<a href="https://data.finlex.fi/" target="_blank" rel="noopener noreferrer">Finlexin avoin data</a>, oikeusministeriö, CC BY 4.0) — kansalliset säädökset, ajantasainen lainsäädäntö ja Traficomin määräykset</li>
         <li><a href="https://eur-lex.europa.eu/" target="_blank" rel="noopener noreferrer">EUR-Lex</a> (© Euroopan unioni, Euroopan unionin julkaisutoimisto, CC BY 4.0) — EU-asetukset, direktiivit ja niihin kohdistuvat muutokset</li>
