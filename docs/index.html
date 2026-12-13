@@ -167,6 +167,8 @@ tbody th{font-weight:500;white-space:nowrap}
 td.num{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
 .ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
 .caveat{font-size:13px;border-left:3px solid var(--warn);padding:8px 12px;background:var(--soft);border-radius:0 6px 6px 0;max-width:80ch;margin:0 0 14px}
+.src-links{padding-left:18px;margin:8px 0 14px}
+.src-links li{margin:3px 0}
 footer{font-size:12px;color:var(--muted)}
 @media (max-width:560px){body{padding-block:14px 40px}.wrap,.tabpanel{gap:16px}.panel{padding:14px 16px}.kpis{gap:8px}.attr-row{grid-template-columns:120px minmax(0,1fr) 30px}}
 @media (prefers-reduced-motion:no-preference){.tabpanel:not([hidden]){animation:fade .2s ease-out}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
@@ -188,7 +190,7 @@ footer{font-size:12px;color:var(--muted)}
     <button class="tab" role="tab" id="tabbtn-muutokset" data-tab="muutokset" aria-controls="tab-muutokset" type="button">Muutokset<span class="n" id="n-muutokset"></span></button>
     <button class="tab" role="tab" id="tabbtn-saadokset" data-tab="saadokset" aria-controls="tab-saadokset" type="button">Säädökset<span class="n" id="n-saadokset"></span></button>
     <button class="tab" role="tab" id="tabbtn-havainnot" data-tab="havainnot" aria-controls="tab-havainnot" type="button">Havainnot<span class="n" id="n-havainnot"></span></button>
-    <button class="tab" role="tab" id="tabbtn-ajot" data-tab="ajot" aria-controls="tab-ajot" type="button">Lähteet ja ajot</button>
+    <button class="tab" role="tab" id="tabbtn-lahteet" data-tab="lahteet" aria-controls="tab-lahteet" type="button">Lähteet</button>
   </nav>
 
   <div class="tabpanel" id="tab-yleiskuva" role="tabpanel" aria-labelledby="tabbtn-yleiskuva" hidden>
@@ -255,13 +257,25 @@ footer{font-size:12px;color:var(--muted)}
     </section>
   </div>
 
-  <div class="tabpanel" id="tab-ajot" role="tabpanel" aria-labelledby="tabbtn-ajot" hidden>
+  <div class="tabpanel" id="tab-lahteet" role="tabpanel" aria-labelledby="tabbtn-lahteet" hidden>
+    <section class="panel" aria-label="Tietolähteet ja menetelmät">
+      <header><h2>Tietolähteet ja menetelmät</h2><span class="eyebrow">Avoimet rajapinnat ja seuranta</span></header>
+      <p style="margin-top:0;max-width:80ch">Raspberry Pi -keräin tarkistaa rautatieliikenteen sääntelyyn liittyvät avoimet rajapinnat ja verkkosivut kerran viikossa maanantaisin klo 06.30. Jos uusia havaintoja löytyy, tekoälyvaihe päivittää rekisterin ja muutoslokin klo 07.30.</p>
+      <ul class="src-links">
+        <li><a href="https://data.finlex.fi/" target="_blank" rel="noopener noreferrer">Finlex (avoin data)</a> — kansalliset säädökset, ajantasainen lainsäädäntö ja Traficomin määräykset</li>
+        <li><a href="https://eur-lex.europa.eu/" target="_blank" rel="noopener noreferrer">EUR-Lex (CELLAR SPARQL)</a> — EU-asetukset, direktiivit ja niihin kohdistuvat muutokset</li>
+        <li><a href="https://valtioneuvosto.fi/hankkeet" target="_blank" rel="noopener noreferrer">Valtioneuvoston Hankeikkuna</a> — käynnissä olevat säädöshankkeet ja lausuntopyynnöt</li>
+        <li><a href="https://www.traficom.fi/" target="_blank" rel="noopener noreferrer">Traficom</a> — rautatieliikenteen tiedotteet ja määräykset (RSS)</li>
+        <li><a href="https://www.era.europa.eu/" target="_blank" rel="noopener noreferrer">Euroopan unionin rautatievirasto (ERA)</a> — yhteentoimivuuden tekniset eritelmät (YTE/TSI)</li>
+      </ul>
+      <p class="caveat" style="margin:0">Rekisteri sisältää vain valitut rautatieliikenteen säädökset ja niiden faktatiedot. Tarkista sitova säädösteksti ja voimassaolo aina alkuperäisestä virallisesta lähteestä.</p>
+    </section>
     <section class="panel" aria-label="Lähteiden tila">
       <header><h2>Lähteiden tila</h2><span class="eyebrow" id="srcScope"></span></header>
       <div class="scroll"><table id="srcTable"></table></div>
     </section>
-    <section class="panel" aria-label="Ajohistoria">
-      <header><h2>Ajohistoria</h2><span class="eyebrow">keräys kerran viikossa maanantaisin</span></header>
+    <section class="panel" aria-label="Päivityshistoria">
+      <header><h2>Päivityshistoria</h2><span class="eyebrow">keräys kerran viikossa maanantaisin</span></header>
       <div class="scroll"><table id="runTable"></table></div>
     </section>
   </div>
@@ -312,12 +326,13 @@ const fStatuses=new Set();
 const PAGE=30;let logLimit=PAGE,findLimit=PAGE;
 
 /* ---- välilehdet ---- */
-const TABS=["yleiskuva","muutokset","saadokset","havainnot","ajot"];
-function showTab(t){if(!TABS.includes(t))t="yleiskuva";
+const TABS=["yleiskuva","muutokset","saadokset","havainnot","lahteet"];
+const normTab=t=>t==="ajot"?"lahteet":t;
+function showTab(t){t=normTab(t);if(!TABS.includes(t))t="yleiskuva";
   TABS.forEach(k=>{const on=k===t;$("tab-"+k).hidden=!on;const b=$("tabbtn-"+k);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1});
   try{localStorage.setItem("lp-tab",t)}catch(e){}}
-function goTab(t){if(location.hash.slice(1)===t)showTab(t);else location.hash=t;window.scrollTo(0,0)}
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.includes(h))showTab(h)});
+function goTab(t){t=normTab(t);if(location.hash.slice(1)===t)showTab(t);else location.hash=t;window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>{const h=normTab(location.hash.slice(1));if(TABS.includes(h))showTab(h)});
 document.querySelectorAll(".tab").forEach(b=>{
   b.addEventListener("click",()=>goTab(b.dataset.tab));
   b.addEventListener("keydown",e=>{const i=TABS.indexOf(b.dataset.tab);let n=null;
@@ -531,7 +546,7 @@ mqDark.addEventListener("change",paintThemeBtn);paintThemeBtn();
 /* pysyvän välilehtipalkin korkeus suodatinpalkkia ja vierityskohtia varten */
 {const tb=document.querySelector(".tabs");const f=()=>document.documentElement.style.setProperty("--tabs-h",tb.offsetHeight+"px");f();if(window.ResizeObserver)new ResizeObserver(f).observe(tb)}
 render();
-{let t=location.hash.slice(1);if(!TABS.includes(t)){t="yleiskuva";try{const v=localStorage.getItem("lp-tab");if(TABS.includes(v))t=v}catch(e){}}showTab(t)}
+{let t=normTab(location.hash.slice(1));if(!TABS.includes(t)){t="yleiskuva";try{const v=normTab(localStorage.getItem("lp-tab"));if(TABS.includes(v))t=v}catch(e){}}showTab(t)}
 
 /* ---- data: register.json (tekoälyvaihe) ja runs.json (Raspberry Pi) ---- */
 const REFRESH_MS=10*60*1000;
