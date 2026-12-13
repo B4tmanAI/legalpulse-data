@@ -108,11 +108,25 @@ input[type=checkbox]{accent-color:var(--accent)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip i{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--c)}
 .reset{font:inherit;font-size:12px;background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0}
+.msel{position:relative}
+.msel-btn{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 28px 6px 10px;cursor:pointer;position:relative;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.msel-btn:hover{border-color:var(--muted)}
+.msel-btn::after{content:"▾";position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:11px}
+.msel-btn[aria-expanded="true"],.msel-btn.active{border-color:var(--accent)}
+.msel-btn.active{font-weight:500}
+.msel-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:20;min-width:250px;max-height:320px;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 28px -8px rgba(0,0,0,.32);display:grid;gap:2px}
+.msel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 6px 6px;margin-bottom:4px;border-bottom:1px solid var(--edge);font-size:11px;color:var(--muted)}
+.msel-opt{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--ink);user-select:none}
+.msel-opt:hover{background:var(--soft)}
+.msel-opt i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c)}
+.msel-opt .cnt{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 @media (max-width:640px){
   .controls{flex-direction:column;align-items:stretch}
   .controls .chips{flex-wrap:nowrap;overflow-x:auto;min-width:0;max-width:100%;scrollbar-width:none;padding-bottom:2px}
   .controls .chips::-webkit-scrollbar{display:none}
   .controls .chip{flex:none}
+  .controls .msel,.controls .msel-btn{width:100%;max-width:none;text-align:left}
+  .msel-menu{left:0;right:0;min-width:0}
   .controls input[type=search]{width:100%}
   .controls .reset{align-self:flex-start}}
 /* lokit */
@@ -136,22 +150,33 @@ input[type=checkbox]{accent-color:var(--accent)}
 .empty-state{padding:24px 0;color:var(--muted)}
 .more{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer;margin:16px auto 0;display:block}
 .more:hover{border-color:var(--muted)}
-/* säädökset */
-.reg{display:grid}
-.reg details{border-top:1px solid var(--edge);border-radius:6px}
-.reg details:first-child{border-top:none}
-.reg summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:11px 8px;cursor:pointer;list-style:none;border-radius:6px}
-.reg summary:hover{background:var(--soft)}
-.reg summary::-webkit-details-marker{display:none}
-.reg summary .no{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-.reg summary .t{font-weight:600}
-.reg summary .id{display:block;font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:400;overflow-wrap:anywhere}
-.reg summary .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.reg details[open] summary{border-bottom:1px dashed var(--line);border-radius:6px 6px 0 0}
-.reg details.flash{animation:flash 1.8s ease-out}
+/* säädökset (taulukko) */
+.reg-table{min-width:920px;font-size:13px}
+.reg-table th,.reg-table td{padding:9px 8px;vertical-align:top}
+.reg-table thead th{white-space:nowrap;font-size:11px;letter-spacing:.03em;text-transform:uppercase}
+.sort-btn{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;display:inline-flex;gap:4px;align-items:center;text-transform:inherit;letter-spacing:inherit}
+.sort-btn:hover{color:var(--ink)}
+.sort-btn[aria-sort="ascending"]::after{content:"▲";font-size:9px;color:var(--accent)}
+.sort-btn[aria-sort="descending"]::after{content:"▼";font-size:9px;color:var(--accent)}
+.reg-row.has-more{cursor:pointer}
+.reg-row:hover td{background:var(--soft)}
+.reg-row.open td{border-bottom-style:dashed;border-bottom-color:var(--line)}
+.reg-row.flash td{animation:flash 1.8s ease-out}
 @keyframes flash{from{background:color-mix(in srgb,var(--accent) 16%,transparent)}to{background:transparent}}
-dl.facts{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 16px;margin:12px 8px 16px 64px;font-size:13px}
-@media (max-width:640px){dl.facts{grid-template-columns:1fr;margin-left:8px}.reg summary{grid-template-columns:36px minmax(0,1fr)}.reg summary .tags{grid-column:2;justify-content:flex-start}}
+.reg-no{white-space:nowrap;width:58px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.reg-toggle{font:inherit;background:none;border:none;color:var(--muted);cursor:pointer;padding:0 4px 0 0;line-height:1;font-size:11px;width:16px;display:inline-block;text-align:center}
+.reg-toggle:hover{color:var(--ink)}
+.reg-name{min-width:210px;max-width:300px}
+.reg-name .t{font-weight:600;display:block}
+.reg-name .id{display:block;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);font-weight:400;overflow-wrap:anywhere;margin-top:2px}
+.reg-pills{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
+.reg-issuer{min-width:110px;max-width:170px}
+.reg-date{white-space:nowrap;font-family:var(--f-mono);font-size:12px}
+.reg-desc{min-width:180px;max-width:320px;overflow-wrap:anywhere}
+.reg-src{min-width:100px;max-width:180px;font-size:12px;overflow-wrap:anywhere}
+.reg-detail td{background:color-mix(in srgb,var(--soft) 55%,var(--panel));padding:12px 14px 14px 44px}
+dl.facts{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 16px;margin:0;font-size:13px}
+@media (max-width:640px){dl.facts{grid-template-columns:1fr}.reg-detail td{padding:10px 12px}}
 dl.facts dt{color:var(--muted)} dl.facts dd{margin:0;overflow-wrap:anywhere}
 .sub{margin:4px 0 0;padding:0 0 0 14px;list-style:none;display:grid;gap:8px;border-left:2px solid var(--line)}
 .sub li{position:relative}
@@ -172,7 +197,7 @@ td.num{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-n
 footer{font-size:12px;color:var(--muted)}
 @media (max-width:560px){body{padding-block:14px 40px}.wrap,.tabpanel{gap:16px}.panel{padding:14px 16px}.kpis{gap:8px}.attr-row{grid-template-columns:120px minmax(0,1fr) 30px}}
 @media (prefers-reduced-motion:no-preference){.tabpanel:not([hidden]){animation:fade .2s ease-out}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}}
-@media (prefers-reduced-motion:reduce){.reg details.flash{animation:none;outline:2px solid var(--accent)}.chip,.tab{transition:none}}
+@media (prefers-reduced-motion:reduce){.reg-row.flash td{animation:none;outline:2px solid var(--accent)}.chip,.tab{transition:none}}
 </style>
 </head>
 <body>
@@ -234,16 +259,19 @@ footer{font-size:12px;color:var(--muted)}
   <div class="tabpanel" id="tab-saadokset" role="tabpanel" aria-labelledby="tabbtn-saadokset" hidden>
     <section class="panel filters" id="filters" aria-label="Suodattimet">
       <div class="controls">
-        <div class="chips" id="fStatus" role="group" aria-label="Voimassaolo"></div>
-        <label class="sel" for="fType">Tyyppi <select id="fType"><option value="">kaikki</option></select></label>
+        <div class="chips" id="fStatus" role="group" aria-label="Tila"></div>
+        <div class="msel" id="fTypeWrap">
+          <button class="msel-btn" id="fTypeBtn" type="button" aria-haspopup="true" aria-expanded="false">Tyyppi: Kaikki</button>
+          <div class="msel-menu" id="fTypeMenu" role="group" aria-label="Tyyppi" hidden></div>
+        </div>
         <input type="search" id="qReg" placeholder="Hae nimellä, numerolla tai tekstistä" aria-label="Hae säädöksistä">
         <label class="sel"><input type="checkbox" id="fPending"> vain vireillä olevat muutokset</label>
-        <button class="reset" id="regReset" type="button">Tyhjennä suodattimet</button>
+        <button class="reset" id="regReset" type="button">Palauta oletus</button>
       </div>
     </section>
     <section class="panel" aria-label="Seurattavat säädökset">
       <header><h2>Seurattavat säädökset</h2><span class="eyebrow" id="regCount"></span></header>
-      <div class="reg" id="reg"></div>
+      <div class="scroll"><table class="reg-table" id="reg"></table></div>
     </section>
   </div>
 
@@ -323,7 +351,10 @@ function nros(s){
 
 let REG=[],LOG=[],RUNS=[],FINDS=[],regGen=null,runsGen=null,loadedOnce=false;
 const byNro=new Map(),logByNro=new Map(),findByNro=new Map(),loggedKeys=new Set();
-const fStatuses=new Set();
+const HIDDEN_DEFAULT_STATUSES=new Set(["kumottu","päättynyt"]);
+const fStatuses=new Set(),fTypes=new Set(),openDetails=new Set();
+let statusValues=[],typeValues=[],statusesInitialized=false;
+let regSort={key:"nro",dir:1};
 const PAGE=30;let logLimit=PAGE,findLimit=PAGE;
 
 /* ---- välilehdet ---- */
@@ -341,17 +372,28 @@ document.querySelectorAll(".tab").forEach(b=>{
     if(n!=null){e.preventDefault();goTab(TABS[n]);$("tabbtn-"+TABS[n]).focus()}});
 });
 function stickyH(){const f=$("filters");return document.querySelector(".tabs").offsetHeight+(getComputedStyle(f).position==="sticky"?f.offsetHeight+6:0)}
-function clearRegFilters(){$("qReg").value="";$("fType").value="";fStatuses.clear();$("fPending").checked=false}
+function applyDefaultStatuses(){fStatuses.clear();statusValues.forEach(v=>{if(!HIDDEN_DEFAULT_STATUSES.has(norm(v)))fStatuses.add(v)})}
+function closeTypeMenu(){const m=$("fTypeMenu");if(!m||m.hidden)return;m.hidden=true;$("fTypeBtn").setAttribute("aria-expanded","false")}
+function clearRegFilters(){$("qReg").value="";fTypes.clear();applyDefaultStatuses();$("fPending").checked=false;closeTypeMenu()}
+function hasExtraDetails(r){return Boolean((r.huomio||"").trim()||(r.vireilla||"").trim()||(r.tausta||"").trim()||(r.direktiivi||"").trim()||(logByNro.get(r.nro)||[]).length||(findByNro.get(r.nro)||[]).length)}
 function openNro(n){
-  clearRegFilters();renderReg();
+  clearRegFilters();
+  const r=byNro.get(String(n));
+  if(r&&r.voimassaolo&&!fStatuses.has(r.voimassaolo))fStatuses.add(r.voimassaolo);
+  if(r&&hasExtraDetails(r))openDetails.add(r.nro);
+  renderReg();
   if(location.hash.slice(1)!=="saadokset")history.pushState(null,"","#saadokset");
   showTab("saadokset");
-  const d=document.getElementById("nro-"+n);if(!d)return;
-  d.open=true;
-  window.scrollTo({top:d.getBoundingClientRect().top+window.scrollY-stickyH()-12});
-  d.classList.remove("flash");void d.offsetWidth;d.classList.add("flash");
+  const tr=document.getElementById("nro-"+n);if(!tr)return;
+  window.scrollTo({top:tr.getBoundingClientRect().top+window.scrollY-stickyH()-12});
+  tr.classList.remove("flash");void tr.offsetWidth;tr.classList.add("flash");
 }
-function filterReg(type,status){clearRegFilters();if(type)$("fType").value=type;if(status)fStatuses.add(status);renderReg();goTab("saadokset")}
+function filterReg(type,status){
+  clearRegFilters();
+  if(type){fTypes.add(type);statusValues.forEach(v=>fStatuses.add(v))}
+  if(status){fStatuses.clear();fStatuses.add(status)}
+  renderReg();goTab("saadokset");
+}
 const nroButtons=s=>nros(s).map(n=>byNro.has(n)?el("button",{class:"nro",type:"button",title:byNro.get(n).nimi,onclick:()=>openNro(n)},"Nro "+n):el("span",{class:"mono muted"},"Nro "+n));
 
 /* ---- tila ja yleiskuva ---- */
@@ -430,39 +472,99 @@ function renderLog(){
 }
 
 /* ---- säädökset ---- */
-function fillSelect(id,values){
-  const s=$(id),cur=s.value;s.replaceChildren(el("option",{value:""},"kaikki"),...values.map(v=>el("option",{value:v},v)));s.value=values.includes(cur)?cur:"";
-}
 function renderStatusChips(values){
   $("fStatus").replaceChildren(...values.map(v=>el("button",{class:"chip",type:"button","aria-pressed":String(fStatuses.has(v)),
     onclick:()=>{fStatuses.has(v)?fStatuses.delete(v):fStatuses.add(v);renderReg()}},el("i",{style:`--c:${statusVar(v)}`}),v)));
 }
-let statusValues=[];
+function renderTypeMenu(){
+  const btn=$("fTypeBtn"),menu=$("fTypeMenu");
+  const sel=[...fTypes];
+  btn.textContent=!sel.length?"Tyyppi: Kaikki":sel.length===1?"Tyyppi: "+sel[0]:`Tyyppi: ${sel.length} valittu`;
+  btn.classList.toggle("active",sel.length>0);
+  btn.title=sel.length?sel.join(", "):"Kaikki tyypit";
+  const counts={};REG.forEach(r=>{if(r.tyyppi)counts[r.tyyppi]=(counts[r.tyyppi]||0)+1});
+  menu.replaceChildren(
+    el("div",{class:"msel-head"},el("span",{},"Valitse yksi tai useampi"),
+      sel.length?el("button",{class:"reset",type:"button",onclick:()=>{fTypes.clear();renderReg()}},"Tyhjennä"):null),
+    ...typeValues.map(v=>el("label",{class:"msel-opt"},
+      el("input",{type:"checkbox",checked:fTypes.has(v),onchange:e=>{e.target.checked?fTypes.add(v):fTypes.delete(v);renderReg()}}),
+      el("i",{style:`--c:${typeVar(v)}`}),el("span",{},v),el("span",{class:"cnt"},counts[v]||0)))
+  );
+}
 function fact(label,value){return value?[el("dt",{},label),el("dd",{},value)]:[]}
+function sortRegList(list){
+  const {key,dir}=regSort;
+  const cmp=(a,b)=>{
+    if(key==="nro")return (parseInt(a.nro,10)||0)-(parseInt(b.nro,10)||0);
+    if(key==="voimaantulo"){const da=fiDate(a.voimaantulo),db=fiDate(b.voimaantulo);return (da?da.getTime():0)-(db?db.getTime():0)}
+    if(key==="voimassaolo"){const ia=statusValues.indexOf(a.voimassaolo),ib=statusValues.indexOf(b.voimassaolo);return (ia<0?99:ia)-(ib<0?99:ib)}
+    return String(a[key]||"").localeCompare(String(b[key]||""),"fi");
+  };
+  return [...list].sort((a,b)=>(cmp(a,b)*dir)||((parseInt(a.nro,10)||0)-(parseInt(b.nro,10)||0)));
+}
 function renderReg(){
   renderStatusChips(statusValues);
-  const q=norm($("qReg").value.trim()),ft=$("fType").value,fp=$("fPending").checked;
-  const list=REG.filter(r=>(!ft||r.tyyppi===ft)&&(!fStatuses.size||fStatuses.has(r.voimassaolo))&&(!fp||(r.vireilla||"").trim())&&
-    (!q||norm(Object.values(r).join(" ")).includes(q)));
+  renderTypeMenu();
+  const q=norm($("qReg").value.trim()),fp=$("fPending").checked;
+  const list=sortRegList(REG.filter(r=>
+    (!fTypes.size||fTypes.has(r.tyyppi))&&
+    (fStatuses.size>0&&fStatuses.has(r.voimassaolo))&&
+    (!fp||(r.vireilla||"").trim())&&
+    (!q||norm(Object.values(r).join(" ")).includes(q))
+  ));
   $("regCount").textContent=`${list.length} / ${REG.length}`;
-  const box=$("reg");box.replaceChildren();
-  if(!list.length)box.append(el("div",{class:"empty-state"},REG.length?"Ei säädöksiä hakuehdoilla.":"Rekisteri on tyhjä."));
+  const tbl=$("reg");tbl.replaceChildren();
+  const cols=[
+    ["nro","Nro",true],["nimi","Säädös",true],["tyyppi","Tyyppi",true],["voimassaolo","Tila",true],
+    ["antaja","Antaja",true],["voimaantulo","Voimaantulo",true],["kuvaus","Kuvaus",false],["linkki","Lähde",false]
+  ];
+  tbl.append(el("thead",{},el("tr",{},...cols.map(([k,label,sortable])=>{
+    if(!sortable)return el("th",{scope:"col"},label);
+    const active=regSort.key===k;
+    const ariaSort=active?(regSort.dir>0?"ascending":"descending"):"none";
+    return el("th",{scope:"col","aria-sort":ariaSort},
+      el("button",{class:"sort-btn",type:"button","aria-sort":active?ariaSort:null,
+        onclick:()=>{regSort=active?{key:k,dir:-regSort.dir}:{key:k,dir:1};renderReg()}},label));
+  }))));
+  const tb=el("tbody");
+  if(!list.length){
+    const msg=!REG.length?"Rekisteri on tyhjä.":!fStatuses.size?"Valitse vähintään yksi tila tai palauta oletussuodattimet.":"Ei säädöksiä hakuehdoilla.";
+    tb.append(el("tr",{},el("td",{colspan:cols.length,class:"empty-state"},msg)));
+    tbl.append(tb);
+    return;
+  }
   for(const r of list){
     const changes=logByNro.get(r.nro)||[],finds=findByNro.get(r.nro)||[];
-    const body=[el("dl",{class:"facts"},
-      ...fact("Antaja",r.antaja),...fact("Voimaantulo / pvm",r.voimaantulo),...fact("Kuvaus",r.kuvaus),
-      ...fact("Huomio",r.huomio),...fact("Vireillä olevat muutokset",r.vireilla),
-      ...fact("Kansallinen täytäntöönpano / EU-tausta",r.tausta),...fact("Direktiivin asema",r.direktiivi),
-      ...fact("Lähde",link(r.url,r.linkki||r.url)||r.linkki),
-      ...(changes.length?[el("dt",{},"Muutokset"),el("dd",{},el("ul",{class:"sub"},...changes.map(e=>el("li",{},el("span",{class:"d"},e.havaittu),e.saados,". ",e.kuvaus," ",link(e.lahde,"Lähde")))))]:[]),
-      ...(finds.length?[el("dt",{},"Automaattiset havainnot"),el("dd",{},el("ul",{class:"sub"},...finds.slice(0,10).map(f=>el("li",{class:"auto"},el("span",{class:"d"},fmtIso(f.detected_at)),f.title," ",link(f.url,"Lähde")))))]:[])
-    )];
-    box.append(el("details",{id:"nro-"+r.nro},
-      el("summary",{},el("span",{class:"no"},r.nro),el("span",{class:"t"},r.nimi,el("span",{class:"id"},r.numero||"")),
-        el("span",{class:"tags"},el("span",{class:"pill",style:`color:${typeVar(r.tyyppi)}`},r.tyyppi||"–"),el("span",{class:"pill "+statusClass(r.voimassaolo)},r.voimassaolo||"–"),
-          (r.vireilla||"").trim()?el("span",{class:"pill s-tarkistettava"},"muutos vireillä"):null,changes.length?el("span",{class:"pill s-hanke"},changes.length+" muutosta"):null)),
-      ...body));
+    const extra=hasExtraDetails(r),isOpen=extra&&openDetails.has(r.nro);
+    const toggle=()=>{if(!extra)return;isOpen?openDetails.delete(r.nro):openDetails.add(r.nro);renderReg()};
+    const row=el("tr",{id:"nro-"+r.nro,class:"reg-row"+(extra?" has-more":"")+(isOpen?" open":""),
+      onclick:extra?e=>{if(e.target.closest("a,button"))return;toggle()}:null},
+      el("td",{class:"reg-no"},
+        extra?el("button",{class:"reg-toggle",type:"button","aria-expanded":String(isOpen),"aria-label":(isOpen?"Piilota lisätiedot: ":"Näytä lisätiedot: ")+r.nimi,onclick:toggle},isOpen?"▾":"▸"):el("span",{class:"reg-toggle","aria-hidden":"true"},""),
+        r.nro),
+      el("td",{class:"reg-name"},el("span",{class:"t"},r.nimi),r.numero?el("span",{class:"id"},r.numero):null),
+      el("td",{},el("span",{class:"pill",style:`color:${typeVar(r.tyyppi)}`},r.tyyppi||"–")),
+      el("td",{},el("div",{class:"reg-pills"},
+        el("span",{class:"pill "+statusClass(r.voimassaolo)},r.voimassaolo||"–"),
+        (r.vireilla||"").trim()?el("span",{class:"pill s-tarkistettava"},"muutos vireillä"):null,
+        changes.length?el("span",{class:"pill s-hanke"},changes.length+" muutosta"):null)),
+      el("td",{class:"reg-issuer"},r.antaja||"–"),
+      el("td",{class:"reg-date"},r.voimaantulo||"–"),
+      el("td",{class:"reg-desc"},r.kuvaus||"–"),
+      el("td",{class:"reg-src"},link(r.url,r.linkki||r.url)||r.linkki||"–")
+    );
+    tb.append(row);
+    if(isOpen){
+      tb.append(el("tr",{class:"reg-detail"},el("td",{colspan:cols.length},
+        el("dl",{class:"facts"},
+          ...fact("Huomio",r.huomio),...fact("Vireillä olevat muutokset",r.vireilla),
+          ...fact("Kansallinen täytäntöönpano / EU-tausta",r.tausta),...fact("Direktiivin asema",r.direktiivi),
+          ...(changes.length?[el("dt",{},"Muutokset"),el("dd",{},el("ul",{class:"sub"},...changes.map(e=>el("li",{},el("span",{class:"d"},e.havaittu),e.saados,". ",e.kuvaus," ",link(e.lahde,"Lähde")))))]:[]),
+          ...(finds.length?[el("dt",{},"Automaattiset havainnot"),el("dd",{},el("ul",{class:"sub"},...finds.slice(0,10).map(f=>el("li",{class:"auto"},el("span",{class:"d"},fmtIso(f.detected_at)),f.title," ",link(f.url,"Lähde")))))]:[])
+        ))));
+    }
   }
+  tbl.append(tb);
 }
 
 /* ---- havainnot ---- */
@@ -512,10 +614,12 @@ function index(){
   for(const list of logByNro.values())list.sort((a,b)=>((fiDate(b.havaittu)||0)-(fiDate(a.havaittu)||0)));
   FINDS.forEach(f=>(f.register_rows||[]).forEach(n=>{if(!findByNro.has(n))findByNro.set(n,[]);findByNro.get(n).push(f)}));
   const uniq=k=>[...new Set(REG.map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fi"));
-  fillSelect("fType",uniq("tyyppi"));
+  typeValues=uniq("tyyppi");
+  [...fTypes].forEach(v=>{if(!typeValues.includes(v))fTypes.delete(v)});
   const order=["Voimassa","Säädöshanke","Tarkistettava","Päättynyt","Kumottu"];
   statusValues=uniq("voimassaolo").sort((a,b)=>{const i=order.indexOf(a),j=order.indexOf(b);return (i<0?99:i)-(j<0?99:j)||a.localeCompare(b,"fi")});
-  [...fStatuses].forEach(v=>{if(!statusValues.includes(v))fStatuses.delete(v)});
+  if(!statusesInitialized&&statusValues.length){applyDefaultStatuses();statusesInitialized=true}
+  else{[...fStatuses].forEach(v=>{if(!statusValues.includes(v))fStatuses.delete(v)})}
 }
 function render(){
   renderStatus();renderSummary();renderLog();renderReg();renderFind();renderRuns();
@@ -534,7 +638,10 @@ $("logMore").addEventListener("click",()=>{logLimit+=PAGE;renderLog()});
 $("qFind").addEventListener("input",()=>{findLimit=PAGE;renderFind()});
 $("findMore").addEventListener("click",()=>{findLimit+=PAGE;renderFind()});
 $("qReg").addEventListener("input",renderReg);
-["fType","fPending"].forEach(id=>$(id).addEventListener("change",renderReg));
+$("fPending").addEventListener("change",renderReg);
+$("fTypeBtn").addEventListener("click",()=>{const m=$("fTypeMenu");const open=m.hidden;m.hidden=!open;$("fTypeBtn").setAttribute("aria-expanded",String(open))});
+document.addEventListener("click",e=>{if(!$("fTypeWrap").contains(e.target))closeTypeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTypeMenu()});
 $("regReset").addEventListener("click",()=>{clearRegFilters();renderReg()});
 $("latestAll").addEventListener("click",()=>goTab("muutokset"));
 
