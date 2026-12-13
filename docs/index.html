@@ -327,6 +327,7 @@ function el(tag,attrs,...kids){
 }
 const safeUrl=u=>typeof u==="string"&&/^https?:\/\/[^\s<>"']+$/i.test(u.trim())?u.trim():null;
 const link=(u,t)=>{const s=safeUrl(u);return s?el("a",{href:s,target:"_blank",rel:"noopener noreferrer"},t||s):null};
+const linkLabel=(l,u)=>{const t=String(l||"").replace(/https?:\/\/[^\s<>"')]+/gi,"").trim();if(t)return t;try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
 const fiDate=s=>{const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec((s||"").trim());return m?new Date(+m[3],+m[2]-1,+m[1]):null};
 const fmt=d=>d?`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`:"–";
 const fmtShort=d=>d?`${d.getDate()}.${d.getMonth()+1}.`:"–";
@@ -551,7 +552,7 @@ function renderReg(){
       el("td",{class:"reg-issuer"},r.antaja||"–"),
       el("td",{class:"reg-date"},r.voimaantulo||"–"),
       el("td",{class:"reg-desc"},r.kuvaus||"–"),
-      el("td",{class:"reg-src"},link(r.url,r.linkki||r.url)||r.linkki||"–")
+      el("td",{class:"reg-src"},link(r.url,linkLabel(r.linkki,r.url))||r.linkki||"–")
     );
     tb.append(row);
     if(isOpen){
