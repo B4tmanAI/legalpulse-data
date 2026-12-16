@@ -1,0 +1,10 @@
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.log
+.pytest_cache/
+__pycache__/
+.claude/
+CLAUDE.md
