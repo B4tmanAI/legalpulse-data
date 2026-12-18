@@ -240,6 +240,7 @@ footer{font-size:12px;color:var(--muted)}
       <div class="panel">
         <header><h2>Säädökset tyypeittäin</h2><span class="eyebrow">valitse tyyppi</span></header>
         <div class="attr" id="byType"></div>
+        <p class="chart-note">Kuvaa voimassa olevia ja valmisteilla olevia säädöksiä (ilman kumottuja ja päättyneitä).</p>
       </div>
       <div class="panel">
         <header><h2>Voimassaolo</h2><span class="eyebrow">valitse tila</span></header>
@@ -365,9 +366,10 @@ function nros(s){
 let REG=[],LOG=[],RUNS=[],regGen=null,runsGen=null,loadedOnce=false;
 const byNro=new Map(),logByNro=new Map();
 const HIDDEN_DEFAULT_STATUSES=new Set(["kumottu","päättynyt"]);
+const activeRegList=()=>REG.filter(r=>!HIDDEN_DEFAULT_STATUSES.has(norm(r.voimassaolo)));
 const fStatuses=new Set(),fTypes=new Set(),openDetails=new Set();
 let statusValues=[],typeValues=[],statusesInitialized=false,exportAll=false;
-let regSort={key:"nro",dir:1};
+let regSort={key:"nimi",dir:1};
 const PAGE=30;let logLimit=PAGE;
 
 /* ---- välilehdet ---- */
@@ -404,7 +406,7 @@ function openNro(n){
 }
 function filterReg(type,status){
   clearRegFilters();
-  if(type){fTypes.add(type);statusValues.forEach(v=>fStatuses.add(v))}
+  if(type){fTypes.add(type)}
   if(status){fStatuses.clear();fStatuses.add(status)}
   renderReg();goTab("saadokset");
 }
@@ -424,24 +426,26 @@ function renderStatus(){
 }
 function renderSummary(){
   const last=RUNS[0];
+  const active=activeRegList(),archived=REG.length-active.length;
+  const archiveNote=archived?` (lisäksi ${archived} kumottua tai päättynyttä)`:"";
   if(last){
     $("pictureLabel").textContent=runLate()?"Tilanne · päivitys myöhässä":"Tilanne";
     $("pictureTitle").textContent=`Viimeisin tarkistus ${fmt(isoDate(last.run))}`;
-    $("pictureText").textContent=`${REG.length} ${pl(REG.length,"säädös tai hanke","säädöstä ja hanketta")} seurannassa. Viralliset tietolähteet (Finlex, EUR-Lex, Hankeikkuna, Traficom, ERA) tarkistetaan viikoittain.`+(regGen?` Rekisteri päivitetty ${fmt(isoDate(regGen))}.`:"");
+    $("pictureText").textContent=`${active.length} ${pl(active.length,"säädös","säädöstä")} aktiivisessa seurannassa${archiveNote}. Viralliset tietolähteet (Finlex, EUR-Lex, Hankeikkuna, Traficom, ERA) tarkistetaan viikoittain.`+(regGen?` Rekisteri päivitetty ${fmt(isoDate(regGen))}.`:"");
     $("srcChecked").textContent=`Viimeisin tarkistus ${fmt(isoDate(last.run))}`;
   }else{
     $("pictureLabel").textContent="Tilanne";
-    $("pictureTitle").textContent=REG.length?`${REG.length} ${pl(REG.length,"säädös","säädöstä")} seurannassa`:"Ei dataa";
-    $("pictureText").textContent="Viralliset tietolähteet tarkistetaan viikoittain."+(regGen?` Rekisteri päivitetty ${fmt(isoDate(regGen))}.`:"");
+    $("pictureTitle").textContent=active.length?`${active.length} ${pl(active.length,"säädös","säädöstä")} aktiivisessa seurannassa`:REG.length?`${REG.length} ${pl(REG.length,"säädös","säädöstä")} rekisterissä`:"Ei dataa";
+    $("pictureText").textContent=`Viralliset tietolähteet tarkistetaan viikoittain${archiveNote}.`+(regGen?` Rekisteri päivitetty ${fmt(isoDate(regGen))}.`:"");
     $("srcChecked").textContent="Viralliset julkiset lähteet";
   }
   $("pictureText").className="";
   const lt=$("pictureLate");lt.hidden=!runLate();lt.textContent=runLate()?"Seurannan päivitys on myöhässä: edellisestä tarkistuksesta on yli 8 vuorokautta.":"";
   const d90=Date.now()-90*864e5,cnt=f=>REG.filter(f).length;
-  const nPend=cnt(r=>(r.vireilla||"").trim());
+  const nPend=active.filter(r=>(r.vireilla||"").trim()).length;
   const nLog90=LOG.filter(e=>{const d=fiDate(e.havaittu);return d&&d.getTime()>=d90}).length;
   const cards=[
-    [REG.length,pl(REG.length,"Säädös tai hanke seurannassa","Säädöstä ja hanketta seurannassa")],
+    [active.length,pl(active.length,"Aktiivinen säädös","Aktiivista säädöstä")],
     [cnt(r=>norm(r.voimassaolo)==="voimassa"),"Voimassa"],
     [nPend,pl(nPend,"Vireillä oleva muutos","Vireillä olevaa muutosta")],
     [nLog90,pl(nLog90,"Muutos 90 päivässä","Muutosta 90 päivässä")],
@@ -456,13 +460,13 @@ function renderSummary(){
       el("span",{class:"d"},fmt(d)),el("span",{class:"c",style:r?`--c:${typeVar(r.tyyppi)}`:null}),el("span",{class:"t"},e.saados),
       el("span",{class:"x"},nros(e.nrot).slice(0,3).map(n=>"Nro "+n).join(" ")))))});
   /* jakaumat */
-  const bars=(id,key,colour,onPick)=>{const by={};REG.forEach(r=>{const k=r[key]||"–";by[k]=(by[k]||0)+1});
+  const bars=(id,key,colour,onPick,source)=>{const by={};source.forEach(r=>{const k=r[key]||"–";by[k]=(by[k]||0)+1});
     const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"fi"));const m=Math.max(1,...rows.map(r=>r[1]));
     $(id).replaceChildren(...rows.map(([k,n])=>el("button",{class:"attr-row",type:"button",title:`Näytä: ${k}`,onclick:()=>onPick(k)},
       el("span",{},k),el("span",{class:"bar"},el("i",{style:`width:${n/m*100}%;--c:${colour(k)}`})),el("span",{class:"mono"},n))));
     if(!rows.length)$(id).append(el("div",{class:"muted"},"Ei säädöksiä."))};
-  bars("byType","tyyppi",typeVar,k=>filterReg(k,null));
-  bars("byStatus","voimassaolo",statusVar,k=>filterReg(null,k));
+  bars("byType","tyyppi",typeVar,k=>filterReg(k,null),active);
+  bars("byStatus","voimassaolo",statusVar,k=>filterReg(null,k),REG);
 }
 
 /* ---- muutokset ---- */
@@ -498,7 +502,7 @@ function renderTypeMenu(){
   btn.textContent=!sel.length?"Tyyppi: Kaikki":sel.length===1?"Tyyppi: "+sel[0]:`Tyyppi: ${sel.length} valittu`;
   btn.classList.toggle("active",sel.length>0);
   btn.title=sel.length?sel.join(", "):"Kaikki tyypit";
-  const counts={};REG.forEach(r=>{if(r.tyyppi)counts[r.tyyppi]=(counts[r.tyyppi]||0)+1});
+  const counts={};REG.filter(r=>fStatuses.size>0&&fStatuses.has(r.voimassaolo)).forEach(r=>{if(r.tyyppi)counts[r.tyyppi]=(counts[r.tyyppi]||0)+1});
   menu.replaceChildren(
     el("div",{class:"msel-head"},el("span",{},"Valitse yksi tai useampi"),
       sel.length?el("button",{class:"reset",type:"button",onclick:()=>{fTypes.clear();renderReg()}},"Tyhjennä"):null),
@@ -755,7 +759,7 @@ function renderReg(){
   $("regCount").textContent=`${list.length} / ${REG.length}`;
   const tbl=$("reg");tbl.replaceChildren();
   const cols=[
-    ["nro","Nro",true],["nimi","Säädös",true],["tyyppi","Tyyppi",true],["voimassaolo","Tila",true],
+    ["nro","ID",true],["nimi","Säädös",true],["tyyppi","Tyyppi",true],["voimassaolo","Tila",true],
     ["antaja","Antaja",true],["voimaantulo","Voimaantulo",true],["kuvaus","Kuvaus",false],["linkki","Lähde",false]
   ];
   tbl.append(el("thead",{},el("tr",{},...cols.map(([k,label,sortable])=>{
@@ -821,7 +825,7 @@ function index(){
 }
 function render(){
   renderStatus();renderSummary();renderLog();renderReg();
-  if(loadedOnce){$("n-muutokset").textContent=LOG.length;$("n-saadokset").textContent=REG.length}
+  if(loadedOnce){const act=activeRegList().length;$("n-muutokset").textContent=LOG.length;$("n-saadokset").textContent=act}
   $("foot").replaceChildren(
     "Lähteet: Finlex (oikeusministeriö), EUR-Lex (© Euroopan unioni), valtioneuvoston Hankeikkuna, Traficom, ERA."+
     (loadedOnce?` ${REG.length} ${pl(REG.length,"säädös","säädöstä")}, ${LOG.length} ${pl(LOG.length,"muutos","muutosta")}.`:"")+(regGen?` Rekisteri päivitetty ${fmtIso(regGen)}.`:"")+
