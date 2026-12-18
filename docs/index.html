@@ -84,7 +84,14 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-
 .latest .c{width:8px;height:8px;border-radius:50%;background:var(--c,var(--accent));align-self:center}
 .latest .t{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .latest .x{font-size:12px;color:var(--muted);white-space:nowrap;font-family:var(--f-mono)}
-@media (max-width:560px){.latest .t{white-space:normal}.latest .x{display:none}.latest button{grid-template-columns:64px 8px minmax(0,1fr)}}
+.panel-actions{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.upcoming button{grid-template-columns:116px 8px minmax(0,1fr) auto;align-items:start}
+.upcoming .d{padding-top:1px}
+.upcoming .d.exact{color:var(--ink);font-weight:600}
+.upcoming .c{margin-top:6px;align-self:start}
+.upcoming .body{min-width:0;display:grid;gap:1px}
+.upcoming .note{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:560px){.latest .t,.upcoming .note{white-space:normal}.latest .x{display:none}.latest button{grid-template-columns:64px 8px minmax(0,1fr)}.upcoming button{grid-template-columns:96px 8px minmax(0,1fr)}}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 @media (max-width:900px){.two{grid-template-columns:1fr}}
 .attr{display:grid;gap:4px}
@@ -231,6 +238,18 @@ footer{font-size:12px;color:var(--muted)}
       <div class="kpis" id="kpis" aria-live="polite"></div>
     </section>
 
+    <section class="panel" aria-labelledby="upcomingH">
+      <header>
+        <h2 id="upcomingH">Tulevat muutokset</h2>
+        <div class="panel-actions">
+          <span class="eyebrow" id="upcomingCount"></span>
+          <button class="reset" id="upcomingPending" type="button">Vireillä olevat säädökset →</button>
+        </div>
+      </header>
+      <ol class="latest upcoming" id="upcoming"></ol>
+      <button class="more" id="upcomingMore" type="button" hidden></button>
+    </section>
+
     <section class="panel" aria-labelledby="latestH">
       <header><h2 id="latestH">Uusimmat muutokset</h2><button class="reset" id="latestAll" type="button">Kaikki muutokset →</button></header>
       <ol class="latest" id="latest"></ol>
@@ -370,6 +389,8 @@ const activeRegList=()=>REG.filter(r=>!HIDDEN_DEFAULT_STATUSES.has(norm(r.voimas
 const fStatuses=new Set(),fTypes=new Set(),openDetails=new Set();
 let statusValues=[],typeValues=[],statusesInitialized=false,exportAll=false;
 let regSort={key:"nimi",dir:1};
+let upcomingExpanded=false;
+const UPCOMING_DEFAULT=6;
 const PAGE=30;let logLimit=PAGE;
 
 /* ---- välilehdet ---- */
@@ -410,7 +431,140 @@ function filterReg(type,status){
   if(status){fStatuses.clear();fStatuses.add(status)}
   renderReg();goTab("saadokset");
 }
+function filterPendingReg(){
+  clearRegFilters();
+  $("fPending").checked=true;
+  renderReg();goTab("saadokset");
+}
 const nroButtons=s=>nros(s).map(n=>byNro.has(n)?el("button",{class:"nro",type:"button",title:byNro.get(n).nimi,onclick:()=>openNro(n)},"Nro "+n):el("span",{class:"mono muted"},"Nro "+n));
+
+/* ---- tulevat muutokset ---- */
+const UPCOMING_MONTHS=[
+  ["tammikuu",0,"Tammi"],["helmikuu",1,"Helmi"],["maaliskuu",2,"Maalis"],
+  ["huhtikuu",3,"Huhti"],["toukokuu",4,"Touko"],["kesäkuu",5,"Kesä"],
+  ["heinäkuu",6,"Heinä"],["elokuu",7,"Elo"],["syyskuu",8,"Syys"],
+  ["lokakuu",9,"Loka"],["marraskuu",10,"Marras"],["joulukuu",11,"Joulu"],
+];
+function parseUpcoming(raw,todayStart){
+  const s=String(raw||"").trim();
+  if(!s)return null;
+  const dates=[];
+  let m;
+  const dre=/(\d{1,2})\.(\d{1,2})\.(\d{4})/g;
+  while((m=dre.exec(s))!==null){
+    const d=new Date(+m[3],+m[2]-1,+m[1]);
+    if(d.getFullYear()===+m[3]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[1])dates.push(d);
+  }
+  if(dates.length){
+    const future=dates.filter(d=>d.getTime()>=todayStart).sort((a,b)=>a-b);
+    if(!future.length)return null;
+    const d=future[0];
+    return {sortTs:d.getTime(),endTs:d.getTime(),label:`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`,exact:true,raw:s};
+  }
+  const low=s.toLocaleLowerCase("fi");
+  m=/\bq([1-4])\s*[/\-\s]?\s*(20\d{2})\b/i.exec(s);
+  if(m){
+    const q=+m[1],y=+m[2];
+    const endTs=new Date(y,q*3,0).getTime();
+    if(endTs<todayStart)return null;
+    return {sortTs:new Date(y,q*3-1,15).getTime(),endTs,label:`Q${q}/${y}`,exact:false,raw:s};
+  }
+  m=/\b(1[0-2]|0?[1-9])\s*\/\s*(20\d{2})\b/.exec(s);
+  if(m){
+    const mo=+m[1]-1,y=+m[2];
+    const endTs=new Date(y,mo+1,0).getTime();
+    if(endTs<todayStart)return null;
+    return {sortTs:new Date(y,mo,15).getTime(),endTs,label:`${mo+1}/${y}`,exact:false,raw:s};
+  }
+  for(const [stem,mo,short] of UPCOMING_MONTHS){
+    const re=new RegExp(`\\b${stem}[a-zäö]*\\s+(20\\d{2})\\b`,"i");
+    m=re.exec(low);
+    if(m){
+      const y=+m[1],endTs=new Date(y,mo+1,0).getTime();
+      if(endTs<todayStart)return null;
+      return {sortTs:new Date(y,mo,15).getTime(),endTs,label:`${short} ${y}`,exact:false,raw:s};
+    }
+  }
+  const seasons=[
+    [/\balkuvuo[a-zäö]*\s+(20\d{2})\b/i,y=>({sortTs:new Date(y,1,15).getTime(),endTs:new Date(y,4,0).getTime(),label:`Alkuvuosi ${y}`})],
+    [/\bkev[äa][a-zäö]*\s+(20\d{2})\b/i,y=>({sortTs:new Date(y,3,15).getTime(),endTs:new Date(y,5,0).getTime(),label:`Kevät ${y}`})],
+    [/\bh1\s*[/\-\s]?\s*(20\d{2})\b/i,y=>({sortTs:new Date(y,3,15).getTime(),endTs:new Date(y,6,0).getTime(),label:`H1/${y}`})],
+    [/\bkes[äa][a-zäö]*\s+(20\d{2})\b/i,y=>({sortTs:new Date(y,6,15).getTime(),endTs:new Date(y,8,0).getTime(),label:`Kesä ${y}`})],
+    [/\bsyks[a-zäö]*\s+(20\d{2})\b/i,y=>({sortTs:new Date(y,9,15).getTime(),endTs:new Date(y,11,0).getTime(),label:`Syksy ${y}`})],
+    [/\bh2\s*[/\-\s]?\s*(20\d{2})\b/i,y=>({sortTs:new Date(y,9,15).getTime(),endTs:new Date(y,11,31).getTime(),label:`H2/${y}`})],
+    [/\bloppuvuo[a-zäö]*\s+(20\d{2})\b/i,y=>({sortTs:new Date(y,10,15).getTime(),endTs:new Date(y,11,31).getTime(),label:`Loppuvuosi ${y}`})],
+  ];
+  for(const [re,make] of seasons){
+    m=re.exec(low);
+    if(m){
+      const y=+m[1],p=make(y);
+      if(p.endTs<todayStart)return null;
+      return {...p,exact:false,raw:s};
+    }
+  }
+  m=/\b(20\d{2})\s*[–-]\s*(20\d{2})\b/.exec(s);
+  if(m){
+    const y1=+m[1],y2=+m[2];
+    const endTs=new Date(Math.max(y1,y2),11,31).getTime();
+    if(endTs<todayStart)return null;
+    return {sortTs:new Date(y1,11,31).getTime(),endTs,label:`${y1}–${y2}`,exact:false,raw:s};
+  }
+  m=/\b(20\d{2})\b/.exec(s);
+  if(m){
+    const y=+m[1];
+    const endTs=new Date(y,11,31).getTime();
+    if(endTs<todayStart)return null;
+    return {sortTs:new Date(y,11,31).getTime(),endTs,label:String(y),exact:false,raw:s};
+  }
+  return null;
+}
+function upcomingChanges(log,reg,todayStart){
+  const items=[],seen=new Set();
+  for(const e of log||[]){
+    const p=parseUpcoming(e.voimaantulo,todayStart);
+    if(!p)continue;
+    const ns=nros(e.nrot);
+    if(p.exact)ns.forEach(n=>seen.add(`${n}:${p.sortTs}`));
+    items.push({saados:e.saados,nrot:e.nrot,ns,...p});
+  }
+  for(const r of reg||[]){
+    if(HIDDEN_DEFAULT_STATUSES.has(norm(r.voimassaolo)))continue;
+    const d=fiDate(r.voimaantulo);
+    if(!d||d.getTime()<todayStart)continue;
+    const ts=d.getTime();
+    if(seen.has(`${r.nro}:${ts}`))continue;
+    seen.add(`${r.nro}:${ts}`);
+    const label=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`;
+    items.push({saados:r.nimi,nrot:r.nro,ns:[r.nro],sortTs:ts,endTs:ts,label,exact:true,raw:r.voimaantulo});
+  }
+  return items.sort((a,b)=>(a.sortTs-b.sortTs)||(a.endTs-b.endTs)||(a.exact===b.exact?0:a.exact?-1:1)||String(a.saados||"").localeCompare(String(b.saados||""),"fi"));
+}
+/* ---- tulevat muutokset loppu ---- */
+function renderUpcoming(){
+  const now=new Date(),todayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  const list=upcomingChanges(LOG,REG,todayStart);
+  $("upcomingCount").textContent=loadedOnce?(list.length?`${list.length} tulossa`:"Ei tulevia"):"";
+  const box=$("upcoming");box.replaceChildren();
+  if(!list.length){
+    box.append(el("li",{class:"muted"},loadedOnce?"Ei tiedossa olevia tulevia muutoksia.":"Ladataan…"));
+    $("upcomingMore").hidden=true;
+    return;
+  }
+  const shown=upcomingExpanded?list:list.slice(0,UPCOMING_DEFAULT);
+  shown.forEach(item=>{
+    const ns=item.ns.filter(n=>byNro.has(n));
+    const r=ns.length?byNro.get(ns[0]):null;
+    const showNote=norm(item.raw)!==norm(item.label);
+    box.append(el("li",{},el("button",{type:"button",title:ns.length?"Näytä säädös":"Näytä muutokset",onclick:()=>ns.length?openNro(ns[0]):goTab("muutokset")},
+      el("span",{class:item.exact?"d exact":"d"},item.label),
+      el("span",{class:"c",style:r?`--c:${typeVar(r.tyyppi)}`:null}),
+      el("span",{class:"body"},el("span",{class:"t"},item.saados),showNote?el("span",{class:"note"},item.raw):null),
+      el("span",{class:"x"},item.ns.slice(0,3).map(n=>"Nro "+n).join(" ")))));
+  });
+  const more=$("upcomingMore");
+  more.hidden=list.length<=UPCOMING_DEFAULT;
+  more.textContent=upcomingExpanded?"Näytä vähemmän":`Näytä kaikki (${list.length})`;
+}
 
 /* ---- tila ja yleiskuva ---- */
 function setStatus(kind,text){$("dot").className="dot"+(kind?" "+kind:"");$("statusText").textContent=text}
@@ -451,6 +605,8 @@ function renderSummary(){
     [nLog90,pl(nLog90,"Muutos 90 päivässä","Muutosta 90 päivässä")],
   ];
   $("kpis").replaceChildren(...cards.map(([n,t])=>el("div",{class:"kpi"},el("b",{},n),el("span",{},t))));
+  /* tulevat muutokset */
+  renderUpcoming();
   /* uusimmat muutokset */
   const box=$("latest");box.replaceChildren();
   const top=sortedLog().slice(0,6);
@@ -845,6 +1001,8 @@ document.addEventListener("click",e=>{if(!$("fTypeWrap").contains(e.target))clos
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeTypeMenu();closeExportMenu()}});
 $("regReset").addEventListener("click",()=>{clearRegFilters();renderReg()});
 $("latestAll").addEventListener("click",()=>goTab("muutokset"));
+$("upcomingPending").addEventListener("click",filterPendingReg);
+$("upcomingMore").addEventListener("click",()=>{upcomingExpanded=!upcomingExpanded;renderUpcoming()});
 
 /* teema: tallennettu valinta tai järjestelmän asetus */
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
