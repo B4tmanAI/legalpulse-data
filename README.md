@@ -4,7 +4,7 @@ Rautatieliikenteen sääntelyrekisteri ja sen muutokset. Rekisteriä päivitetä
 seuraamalla rautatieliikenteen sääntelyyn liittyviä virallisia julkisia tietolähteitä.
 Git-historia toimii muutoshistoriana.
 
-Sivu: GitHub Pages (kansio `docs/`).
+Sivu: GitHub Pages (kansio `docs/`). Tiedosto `docs/index.html` tuotetaan automaattisesti — älä muokkaa sitä käsin.
 
 ## Tietolähteet
 
