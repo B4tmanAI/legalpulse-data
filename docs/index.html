@@ -47,7 +47,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .status{display:flex;gap:8px;align-items:center}
 .stat-chip{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:5px 12px;cursor:default}
-.late{color:var(--warn);font-weight:600}
 .icon-btn{font:inherit;font-size:15px;line-height:1;width:32px;height:32px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);cursor:pointer;font-variant-emoji:text}
 .icon-btn:hover{border-color:var(--line)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--off);flex:none}
@@ -233,7 +232,6 @@ footer{font-size:12px;color:var(--muted)}
         <div class="eyebrow" id="pictureLabel">Tilanne</div>
         <h2 id="pictureTitle">Ladataan…</h2>
         <p id="pictureText" class="muted">Rekisteri ja seurannan päivitystiedot haetaan. Jos mitään ei näy, tiedot eivät vielä ole saatavilla.</p>
-        <p id="pictureLate" class="late" hidden></p>
       </div>
       <div class="kpis" id="kpis" aria-live="polite"></div>
     </section>
@@ -568,33 +566,28 @@ function renderUpcoming(){
 
 /* ---- tila ja yleiskuva ---- */
 function setStatus(kind,text){$("dot").className="dot"+(kind?" "+kind:"");$("statusText").textContent=text}
-const runLate=()=>{const last=RUNS[0];return !!last&&Date.now()-Date.parse(last.run)>8*864e5};
 function renderStatus(){
   if(!loadedOnce)return;
   const stamps=[regGen,runsGen,RUNS[0]&&RUNS[0].run].map(isoDate).filter(Boolean).sort((a,b)=>b-a);
-  const late=runLate();
-  if(stamps.length){const d=stamps[0];setStatus(late?"warn":"live",`Päivitetty ${fmtShort(d)} klo ${pad(d.getHours())}.${pad(d.getMinutes())}`);
-    if(late)$("statusText").append(el("span",{class:"late"}," · päivitys myöhässä"))}
+  if(stamps.length){const d=stamps[0];setStatus("live",`Päivitetty ${fmtShort(d)} klo ${pad(d.getHours())}.${pad(d.getMinutes())}`)}
   else setStatus("live",`${REG.length} ${pl(REG.length,"säädös","säädöstä")} · ${LOG.length} ${pl(LOG.length,"muutos","muutosta")}`);
-  $("status").title=`${REG.length} ${pl(REG.length,"säädös","säädöstä")} · ${LOG.length} ${pl(LOG.length,"muutos","muutosta")}`;
+  const lastRun=RUNS[0]?fmt(isoDate(RUNS[0].run)):null;
+  $("status").title=`${REG.length} ${pl(REG.length,"säädös","säädöstä")} · ${LOG.length} ${pl(LOG.length,"muutos","muutosta")}`+(lastRun?` · Viimeisin tarkistus ${lastRun}`:"");
 }
 function renderSummary(){
   const last=RUNS[0];
   const active=activeRegList(),archived=REG.length-active.length;
   const archiveNote=archived?` (lisäksi ${archived} kumottua tai päättynyttä)`:"";
+  $("pictureLabel").textContent="Tilanne";
+  $("pictureTitle").textContent=active.length?`${active.length} ${pl(active.length,"säädös","säädöstä")} aktiivisessa seurannassa`:REG.length?`${REG.length} ${pl(REG.length,"säädös","säädöstä")} rekisterissä`:"Ei dataa";
   if(last){
-    $("pictureLabel").textContent=runLate()?"Tilanne · päivitys myöhässä":"Tilanne";
-    $("pictureTitle").textContent=`Viimeisin tarkistus ${fmt(isoDate(last.run))}`;
-    $("pictureText").textContent=`${active.length} ${pl(active.length,"säädös","säädöstä")} aktiivisessa seurannassa${archiveNote}. Viralliset tietolähteet (Finlex, EUR-Lex, Hankeikkuna, Traficom, ERA) tarkistetaan viikoittain.`+(regGen?` Rekisteri päivitetty ${fmt(isoDate(regGen))}.`:"");
+    $("pictureText").textContent=`Viralliset tietolähteet (Finlex, EUR-Lex, Hankeikkuna, Traficom, ERA) tarkistetaan viikoittain${archiveNote}. Viimeisin tarkistus ${fmt(isoDate(last.run))}.`;
     $("srcChecked").textContent=`Viimeisin tarkistus ${fmt(isoDate(last.run))}`;
   }else{
-    $("pictureLabel").textContent="Tilanne";
-    $("pictureTitle").textContent=active.length?`${active.length} ${pl(active.length,"säädös","säädöstä")} aktiivisessa seurannassa`:REG.length?`${REG.length} ${pl(REG.length,"säädös","säädöstä")} rekisterissä`:"Ei dataa";
-    $("pictureText").textContent=`Viralliset tietolähteet tarkistetaan viikoittain${archiveNote}.`+(regGen?` Rekisteri päivitetty ${fmt(isoDate(regGen))}.`:"");
+    $("pictureText").textContent=`Viralliset tietolähteet tarkistetaan viikoittain${archiveNote}.`;
     $("srcChecked").textContent="Viralliset julkiset lähteet";
   }
   $("pictureText").className="";
-  const lt=$("pictureLate");lt.hidden=!runLate();lt.textContent=runLate()?"Seurannan päivitys on myöhässä: edellisestä tarkistuksesta on yli 8 vuorokautta.":"";
   const d90=Date.now()-90*864e5,cnt=f=>REG.filter(f).length;
   const nPend=active.filter(r=>(r.vireilla||"").trim()).length;
   const nLog90=LOG.filter(e=>{const d=fiDate(e.havaittu);return d&&d.getTime()>=d90}).length;
