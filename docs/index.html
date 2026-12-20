@@ -226,8 +226,8 @@ footer{font-size:12px;color:var(--muted)}
 
   <nav class="tabs" role="tablist" aria-label="Näkymät">
     <button class="tab" role="tab" id="tabbtn-yleiskuva" data-tab="yleiskuva" aria-controls="tab-yleiskuva" type="button">Yleiskuva</button>
-    <button class="tab" role="tab" id="tabbtn-muutokset" data-tab="muutokset" aria-controls="tab-muutokset" type="button">Muutokset<span class="n" id="n-muutokset"></span></button>
     <button class="tab" role="tab" id="tabbtn-saadokset" data-tab="saadokset" aria-controls="tab-saadokset" type="button">Säädökset<span class="n" id="n-saadokset"></span></button>
+    <button class="tab" role="tab" id="tabbtn-muutokset" data-tab="muutokset" aria-controls="tab-muutokset" type="button">Muutokset<span class="n" id="n-muutokset"></span></button>
     <button class="tab" role="tab" id="tabbtn-lahteet" data-tab="lahteet" aria-controls="tab-lahteet" type="button">Lähteet</button>
   </nav>
 
@@ -272,15 +272,6 @@ footer{font-size:12px;color:var(--muted)}
     </section>
   </div>
 
-  <div class="tabpanel" id="tab-muutokset" role="tabpanel" aria-labelledby="tabbtn-muutokset" hidden>
-    <section class="panel" aria-label="Säädösten muutokset">
-      <header><h2>Säädösten muutokset</h2><span class="eyebrow" id="logCount"></span></header>
-      <div class="controls" style="margin-bottom:6px"><input type="search" id="qLog" placeholder="Hae muutoksista" aria-label="Hae muutoksista"></div>
-      <div class="log" id="log"></div>
-      <button class="more" id="logMore" type="button" hidden>Näytä lisää</button>
-    </section>
-  </div>
-
   <div class="tabpanel" id="tab-saadokset" role="tabpanel" aria-labelledby="tabbtn-saadokset" hidden>
     <section class="panel filters" id="filters" aria-label="Suodattimet">
       <div class="controls">
@@ -307,6 +298,15 @@ footer{font-size:12px;color:var(--muted)}
         </div>
       </header>
       <div class="scroll"><table class="reg-table" id="reg"></table></div>
+    </section>
+  </div>
+
+  <div class="tabpanel" id="tab-muutokset" role="tabpanel" aria-labelledby="tabbtn-muutokset" hidden>
+    <section class="panel" aria-label="Säädösten muutokset">
+      <header><h2>Säädösten muutokset</h2><span class="eyebrow" id="logCount"></span></header>
+      <div class="controls" style="margin-bottom:6px"><input type="search" id="qLog" placeholder="Hae muutoksista" aria-label="Hae muutoksista"></div>
+      <div class="log" id="log"></div>
+      <button class="more" id="logMore" type="button" hidden>Näytä lisää</button>
     </section>
   </div>
 
@@ -397,7 +397,7 @@ const UPCOMING_DEFAULT=6;
 const PAGE=30;let logLimit=PAGE;
 
 /* ---- välilehdet ---- */
-const TABS=["yleiskuva","muutokset","saadokset","lahteet"];
+const TABS=["yleiskuva","saadokset","muutokset","lahteet"];
 const normTab=t=>t==="ajot"?"lahteet":t==="havainnot"?"muutokset":t;
 function showTab(t){t=normTab(t);if(!TABS.includes(t))t="yleiskuva";
   TABS.forEach(k=>{const on=k===t;$("tab-"+k).hidden=!on;const b=$("tabbtn-"+k);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1});
