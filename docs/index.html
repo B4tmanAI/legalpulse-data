@@ -571,22 +571,15 @@ function renderStatus(){
   const stamps=[regGen,runsGen,RUNS[0]&&RUNS[0].run].map(isoDate).filter(Boolean).sort((a,b)=>b-a);
   if(stamps.length){const d=stamps[0];setStatus("live",`Päivitetty ${fmtShort(d)} klo ${pad(d.getHours())}.${pad(d.getMinutes())}`)}
   else setStatus("live",`${REG.length} ${pl(REG.length,"säädös","säädöstä")} · ${LOG.length} ${pl(LOG.length,"muutos","muutosta")}`);
-  const lastRun=RUNS[0]?fmt(isoDate(RUNS[0].run)):null;
-  $("status").title=`${REG.length} ${pl(REG.length,"säädös","säädöstä")} · ${LOG.length} ${pl(LOG.length,"muutos","muutosta")}`+(lastRun?` · Viimeisin tarkistus ${lastRun}`:"");
+  $("status").title=`${REG.length} ${pl(REG.length,"säädös","säädöstä")} · ${LOG.length} ${pl(LOG.length,"muutos","muutosta")}`;
 }
 function renderSummary(){
-  const last=RUNS[0];
   const active=activeRegList(),archived=REG.length-active.length;
   const archiveNote=archived?` (lisäksi ${archived} kumottua tai päättynyttä)`:"";
   $("pictureLabel").textContent="Tilanne";
   $("pictureTitle").textContent=active.length?`${active.length} ${pl(active.length,"säädös","säädöstä")} aktiivisessa seurannassa`:REG.length?`${REG.length} ${pl(REG.length,"säädös","säädöstä")} rekisterissä`:"Ei dataa";
-  if(last){
-    $("pictureText").textContent=`Viralliset tietolähteet (Finlex, EUR-Lex, Hankeikkuna, Traficom, ERA) tarkistetaan viikoittain${archiveNote}. Viimeisin tarkistus ${fmt(isoDate(last.run))}.`;
-    $("srcChecked").textContent=`Viimeisin tarkistus ${fmt(isoDate(last.run))}`;
-  }else{
-    $("pictureText").textContent=`Viralliset tietolähteet tarkistetaan viikoittain${archiveNote}.`;
-    $("srcChecked").textContent="Viralliset julkiset lähteet";
-  }
+  $("pictureText").textContent=`Viralliset tietolähteet (Finlex, EUR-Lex, Hankeikkuna, Traficom, ERA) tarkistetaan viikoittain${archiveNote}.`;
+  $("srcChecked").textContent="Viralliset julkiset lähteet";
   $("pictureText").className="";
   const d90=Date.now()-90*864e5,cnt=f=>REG.filter(f).length;
   const nPend=active.filter(r=>(r.vireilla||"").trim()).length;
@@ -977,7 +970,7 @@ function render(){
   if(loadedOnce){const act=activeRegList().length;$("n-muutokset").textContent=LOG.length;$("n-saadokset").textContent=act}
   $("foot").replaceChildren(
     "Lähteet: Finlex (oikeusministeriö), EUR-Lex (© Euroopan unioni), valtioneuvoston Hankeikkuna, Traficom, ERA."+
-    (loadedOnce?` ${REG.length} ${pl(REG.length,"säädös","säädöstä")}, ${LOG.length} ${pl(LOG.length,"muutos","muutosta")}.`:"")+(regGen?` Rekisteri päivitetty ${fmtIso(regGen)}.`:"")+
+    (loadedOnce?` ${REG.length} ${pl(REG.length,"säädös","säädöstä")}, ${LOG.length} ${pl(LOG.length,"muutos","muutosta")}.`:"")+
     " Tiedot ovat julkisista lähteistä; tarkista sitovat tiedot aina alkuperäisestä lähteestä. ",
     el("button",{class:"reset",type:"button",onclick:()=>goTab("lahteet")},"Lisätiedot lähteistä →")
   );
