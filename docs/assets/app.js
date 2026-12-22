@@ -583,7 +583,7 @@ function renderReg(){
     const active=regSort.key===k;
     const ariaSort=active?(regSort.dir>0?"ascending":"descending"):"none";
     return el("th",{scope:"col","aria-sort":ariaSort},
-      el("button",{class:"sort-btn",type:"button","aria-sort":active?ariaSort:null,
+      el("button",{class:"sort-btn",type:"button",
         onclick:()=>{regSort=active?{key:k,dir:-regSort.dir}:{key:k,dir:1};renderReg()}},label));
   }))));
   const tb=el("tbody");
