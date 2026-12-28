@@ -4,7 +4,7 @@ Rautatieliikenteen sääntelyrekisteri ja sen muutokset. Rekisteriä päivitetä
 seuraamalla rautatieliikenteen sääntelyyn liittyviä virallisia julkisia tietolähteitä.
 Git-historia toimii muutoshistoriana.
 
-Sivu: GitHub Pages (kansio `docs/`). Tiedosto `docs/index.html` tuotetaan automaattisesti — älä muokkaa sitä käsin.
+Sivu: GitHub Pages (`https://b4tmanai.github.io/legalpulse-data/`, kansio `docs/`). Tiedostot `docs/index.html`, `docs/favicon.svg` ja `docs/assets/` tuotetaan automaattisesti — älä muokkaa niitä käsin.
 
 ## Tietolähteet
 
@@ -22,7 +22,7 @@ Sivu: GitHub Pages (kansio `docs/`). Tiedosto `docs/index.html` tuotetaan automa
 | `register/rekisteri.csv` | Seurattavat säädökset |
 | `register/muutosloki.csv` | Säädösten muutokset |
 | `processed/ledger.jsonl` | Käsitellyt havainnot |
-| `docs/index.html`, `docs/register.json` | Julkinen sivu ja sen rekisteridata |
+| `docs/index.html`, `docs/favicon.svg`, `docs/assets/`, `docs/register.json` | Julkinen sivu ja sen rekisteridata |
 | `runs/YYYY/<ajo>.json` ja `.md` | Seuranta-ajon lähteet, tarkastelujaksot, virheet ja uudet havainnot |
 | `docs/runs.json` | Sivun päivitys- ja havaintodata |
 

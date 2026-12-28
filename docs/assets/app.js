@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-function applyStyle(e,s){for(const p of String(s).split(";")){const i=p.indexOf(":");if(i>0)e.style.setProperty(p.slice(0,i).trim(),p.slice(i+1).trim())}}
+const {applyStyle,safeUrl}=window.PulseUI;
 function el(tag,attrs,...kids){
   const e=document.createElement(tag);
   for(const [k,v] of Object.entries(attrs||{})){
@@ -11,7 +11,6 @@ function el(tag,attrs,...kids){
   for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k instanceof Node?k:document.createTextNode(String(k)))}
   return e;
 }
-const safeUrl=u=>typeof u==="string"&&/^https?:\/\/[^\s<>"']+$/i.test(u.trim())?u.trim():null;
 const link=(u,t)=>{const s=safeUrl(u);return s?el("a",{href:s,target:"_blank",rel:"noopener noreferrer"},t||s):null};
 const linkLabel=(l,u)=>{
   let t=String(l||"").replace(/https?:\/\/[^\s<>"')]+/gi,"").replace(/\b[0-9]{5}[A-Z]{1,2}[0-9]{4}(?:-[0-9]{8})?\b/g,"").replace(/\(\s*KUMOTTU\s*\)/gi,"").replace(/\s{2,}/g," ").trim();
@@ -68,17 +67,9 @@ const PAGE=30;let logLimit=PAGE;
 /* ---- välilehdet ---- */
 const TABS=["yleiskuva","saadokset","muutokset","lahteet"];
 const normTab=t=>t==="ajot"?"lahteet":t==="havainnot"?"muutokset":t;
-function showTab(t){t=normTab(t);if(!TABS.includes(t))t="yleiskuva";
-  TABS.forEach(k=>{const on=k===t;$("tab-"+k).hidden=!on;const b=$("tabbtn-"+k);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1});
-  try{localStorage.setItem("lp-tab",t)}catch(e){}}
-function goTab(t){t=normTab(t);if(location.hash.slice(1)===t)showTab(t);else location.hash=t;window.scrollTo(0,0)}
-window.addEventListener("hashchange",()=>{const h=normTab(location.hash.slice(1));if(TABS.includes(h))showTab(h)});
-document.querySelectorAll(".tab").forEach(b=>{
-  b.addEventListener("click",()=>goTab(b.dataset.tab));
-  b.addEventListener("keydown",e=>{const i=TABS.indexOf(b.dataset.tab);let n=null;
-    if(e.key==="ArrowRight")n=(i+1)%TABS.length;else if(e.key==="ArrowLeft")n=(i+TABS.length-1)%TABS.length;
-    if(n!=null){e.preventDefault();goTab(TABS[n]);$("tabbtn-"+TABS[n]).focus()}});
-});
+const tabsCtrl=window.PulseUI.initTabs({tabs:TABS,storageKey:"lp-tab",normalize:normTab});
+const showTab=t=>tabsCtrl.showTab(t);
+const goTab=t=>tabsCtrl.goTab(t);
 function stickyH(){const f=$("filters");return document.querySelector(".tabs").offsetHeight+(getComputedStyle(f).position==="sticky"?f.offsetHeight+6:0)}
 function applyDefaultStatuses(){fStatuses.clear();statusValues.forEach(v=>{if(!HIDDEN_DEFAULT_STATUSES.has(norm(v)))fStatuses.add(v)})}
 function closeTypeMenu(){const m=$("fTypeMenu");if(!m||m.hidden)return;m.hidden=true;$("fTypeBtn").setAttribute("aria-expanded","false")}
@@ -664,19 +655,9 @@ $("latestAll").addEventListener("click",()=>goTab("muutokset"));
 $("upcomingPending").addEventListener("click",filterPendingReg);
 $("upcomingMore").addEventListener("click",()=>{upcomingExpanded=!upcomingExpanded;renderUpcoming()});
 
-/* teema: tallennettu valinta tai järjestelmän asetus */
-const mqDark=matchMedia("(prefers-color-scheme: dark)");
-function effTheme(){return document.documentElement.dataset.theme||(mqDark.matches?"dark":"light")}
-function paintThemeBtn(){const d=effTheme()==="dark";const b=$("themeBtn");b.textContent=d?"\u2600\uFE0E":"\u263E";const l=d?"Vaihda vaaleaan teemaan":"Vaihda tummaan teemaan";b.setAttribute("aria-label",l);b.title=l}
-$("themeBtn").addEventListener("click",()=>{const n=effTheme()==="dark"?"light":"dark";const r=document.documentElement;
-  if(n===(mqDark.matches?"dark":"light")){delete r.dataset.theme;try{localStorage.removeItem("tk-theme")}catch(e){}}
-  else{r.dataset.theme=n;try{localStorage.setItem("tk-theme",n)}catch(e){}}
-  paintThemeBtn()});
-mqDark.addEventListener("change",paintThemeBtn);paintThemeBtn();
-/* pysyvän välilehtipalkin korkeus suodatinpalkkia ja vierityskohtia varten */
-{const tb=document.querySelector(".tabs");const f=()=>document.documentElement.style.setProperty("--tabs-h",tb.offsetHeight+"px");f();if(window.ResizeObserver)new ResizeObserver(f).observe(tb)}
+window.PulseUI.initTheme();
 render();
-{let t=normTab(location.hash.slice(1));if(!TABS.includes(t)){t="yleiskuva";try{const v=normTab(localStorage.getItem("lp-tab"));if(TABS.includes(v))t=v}catch(e){}}showTab(t)}
+showTab(tabsCtrl.initialTab());
 
 /* ---- data: register.json ja runs.json ---- */
 const REFRESH_MS=10*60*1000;
