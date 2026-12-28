@@ -1,1 +1,21 @@
 {"type": "run", "run": "2026-12-12T12:22:06Z", "decision": "kirjattu", "sheet_rows": "", "note": "", "date": "2026-12-14"}
+{"type": "finding", "key": "finlex:statute:1213/2026", "decision": "kirjattu", "sheet_rows": "muutosloki 23", "note": "", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:statute:1330/2026", "decision": "kirjattu", "sheet_rows": "muutosloki 24", "note": "", "date": "2026-12-28"}
+{"type": "finding", "key": "eurlex:32022L2557:32026L2824", "decision": "kirjattu", "sheet_rows": "muutosloki 25", "note": "", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:consolidated:110/2007:20261330", "decision": "jo kirjattu", "sheet_rows": "", "note": "Ajantasaistus perustuu muutoksiin 1330/2026 ja 1213/2026", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:consolidated:320/2017:20261213", "decision": "jo kirjattu", "sheet_rows": "", "note": "Ajantasaistus perustuu muutoksiin 1330/2026 ja 1213/2026", "date": "2026-12-28"}
+{"type": "finding", "key": "hankeikkuna:2b11d230-a4ff-47be-89f9-29e396f2c7bf:b0ce5682f1", "decision": "jo kirjattu", "sheet_rows": "", "note": "NIS2-hanke: lait vahvistettu 4.4.2025 (kyberturvallisuuslaki 124/2025)", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:statute:1214/2026", "decision": "hylätty", "sheet_rows": "", "note": "Ammatillisen koulutuksen kokeilulaki, ei koske raideliikennettä eikä rekisterin säädöksiä", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:statute:1245/2026", "decision": "hylätty", "sheet_rows": "", "note": "ADR-sopimukset tiekuljetuksista, ei koske raideliikennettä", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:statute:1246/2026", "decision": "hylätty", "sheet_rows": "", "note": "ADR-sopimukset tiekuljetuksista, ei koske raideliikennettä", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:statute:1247/2026", "decision": "hylätty", "sheet_rows": "", "note": "Ro-ro-alusten meriliikenteen vaarallisten aineiden asetus, ei koske raideliikennettä", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:statute:1280/2026", "decision": "hylätty", "sheet_rows": "", "note": "Sisämarkkinoiden hätätilan tuotelaki, ei koske raideliikennettä", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:statute:1295/2026", "decision": "hylätty", "sheet_rows": "", "note": "Väyläviraston maksullisten suoritteiden asetus, ei muuta seurattavaa säädöstä", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:statute:1309/2026", "decision": "hylätty", "sheet_rows": "", "note": "Rakentamislain ja kaivoslain muutokset, eivät koske raideliikennettä", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:statute:1313/2026", "decision": "hylätty", "sheet_rows": "", "note": "Rakentamislain ja kaivoslain muutokset, eivät koske raideliikennettä", "date": "2026-12-28"}
+{"type": "finding", "key": "finlex:statute:775/2026", "decision": "hylätty", "sheet_rows": "", "note": "Ydinenergialaki, ei koske raideliikennettä", "date": "2026-12-28"}
+{"type": "finding", "key": "hankeikkuna:f662c525-fdc6-4f74-8d85-1c15cfad65fe:3839bee95e", "decision": "hylätty", "sheet_rows": "", "note": "Kyberturvallisuuslain seuranta- ja arviointihanke, ei säädösmuutosta", "date": "2026-12-28"}
+{"type": "finding", "key": "hankeikkuna:fadae3e8-6c2f-42cf-841f-f1c8954df2ca:655940df51", "decision": "hylätty", "sheet_rows": "", "note": "Lait vahvistettu 8.5.2026, ei raideliikennettä koskeva", "date": "2026-12-28"}
+{"type": "finding", "key": "hankeikkuna:f3c54540-2153-4402-8e66-478d95790d15:4bc83d5257", "decision": "hylätty", "sheet_rows": "", "note": "Tieliikenteen vuokra-ajoneuvodirektiivin täytäntöönpano, ei koske raideliikennettä", "date": "2026-12-28"}
+{"type": "finding", "key": "page:https://www.era.europa.eu/domains/technical-specifications-interoperability_en:ff1d670b44406363", "decision": "hylätty", "sheet_rows": "", "note": "Sivumuutos ilman yksilöitävää säädösmuutosta", "date": "2026-12-28"}
+{"type": "run", "run": "2026-12-28T00:05:00Z", "decision": "kirjattu", "sheet_rows": "", "note": "", "date": "2026-12-28"}
