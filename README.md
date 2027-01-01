@@ -8,9 +8,9 @@ Sivu: GitHub Pages (`https://b4tmanai.github.io/legalpulse-data/`, kansio `docs/
 
 ## Tietolähteet
 
-- **Finlex** (oikeusministeriö / Finlexin avoin data, CC BY 4.0) — kansalliset säädökset, ajantasainen lainsäädäntö ja Traficomin määräykset
-- **EUR-Lex** (© Euroopan unioni, Euroopan unionin julkaisutoimisto, CC BY 4.0) — EU-asetukset, direktiivit ja niihin kohdistuvat muutokset
-- **Valtioneuvoston Hankeikkuna** (valtioneuvoston kanslia / LVM, CC BY 4.0) — käynnissä olevat säädöshankkeet
+- **Finlex** (oikeusministeriö / Finlexin avoin data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) — kansalliset säädökset, ajantasainen lainsäädäntö ja Traficomin määräykset
+- **EUR-Lex** (© Euroopan unioni, Euroopan unionin julkaisutoimisto, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) — EU-asetukset, direktiivit ja niihin kohdistuvat muutokset
+- **Valtioneuvoston Hankeikkuna** (valtioneuvoston kanslia / LVM, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) — käynnissä olevat säädöshankkeet
 - **Liikenne- ja viestintävirasto Traficom** — rautatieliikenteen määräykset ja tiedotteet
 - **Euroopan unionin rautatievirasto (ERA)** — yhteentoimivuuden tekniset eritelmät (YTE/TSI)
 - **Lausuntopalvelu.fi** ja **OTIF** — yksittäisten rekisterimerkintöjen viitelähteinä
