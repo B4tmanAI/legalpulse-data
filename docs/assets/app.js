@@ -327,7 +327,7 @@ function sortRegList(list){
     if(key==="voimassaolo"){const ia=statusValues.indexOf(a.voimassaolo),ib=statusValues.indexOf(b.voimassaolo);return (ia<0?99:ia)-(ib<0?99:ib)}
     return String(a[key]||"").localeCompare(String(b[key]||""),"fi");
   };
-  return [...list].sort((a,b)=>(cmp(a,b)*dir)||((parseInt(a.nro,10)||0)-(parseInt(b.nro,10)||0)));
+  return list.toSorted((a,b)=>(cmp(a,b)*dir)||((parseInt(a.nro,10)||0)-(parseInt(b.nro,10)||0)));
 }
 function filteredRegList(){
   const q=norm($("qReg").value.trim()),fp=$("fPending").checked;
